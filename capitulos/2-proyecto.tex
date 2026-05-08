@@ -1,0 +1,147 @@
+
+Este capítulo establece los fundamentos para el desarrollo del software. Se definen los objetivos, la metodología y los estándares de documentación, además del stack tecnológico justificado bajo criterios de arquitectura.
+
+\section{Objetivo General del Software}
+
+Implementar una plataforma web centralizada para automatizar la gestión de reservas en el Departamento de Artes, Cultura y Comunicación de la Universidad del Bío-Bío, asegurando el acceso a información en tiempo real, la equidad en la asignación de espacios y el seguimiento del uso de los recursos.
+
+\section{Objetivos Específicos del Software}
+
+\begin{enumerate}
+    \item Autenticar usuarios mediante un módulo propio conectado al correo institucional, habilitando el acceso permanente tras una validación de vigencia académica única por parte de la administración.
+    \item Administrar el flujo operativo de las reservas (creación, edición, cancelación y consulta) para las salas dependientes del Departamento.
+    \item Automatizar la validación de solicitudes según reglas de negocio, gestionando límites de uso, restricciones horarias y el control de colisiones.
+    \item Gestionar excepciones administrativas para eventos masivos o fuera de horario, derivando estas solicitudes a un flujo de aprobación o rechazo por parte del personal autorizado.
+    \newpage
+    \item Integrar la API de Google Calendar para sincronizar automáticamente las reservas aprobadas con los calendarios institucionales del personal administrativo.
+    \item Detectar y prevenir prácticas de uso indebido, tales como el acaparamiento de salas me-
+diante la utilización de múltiples RUTs pertenecientes a un mismo grupo.
+    \item Generar reportes de uso para optimizar la administración de los espacios y respaldar la toma de decisiones institucionales.
+\end{enumerate}
+
+\section{Metodología de Desarrollo}
+
+La metodología de desarrollo seleccionada para el proyecto es de tipo \textbf{iterativa e incremental}, elegida en función de las características del problema, que presenta un alcance bajo, complejidad moderada y una estructura modular que permite su desarrollo por etapas. Además, el equipo ya cuenta con experiencia en el desarrollo de sistemas web utilizando el stack tecnológico definido.
+
+Este modelo de trabajo permite desarrollar el sistema mediante etapas incrementales, entregando en cada ciclo una versión funcional que puede ser revisada directamente con la encargada de salas y el equipo del Departamento. Estas validaciones constantes resultan fundamentales, ya que permiten ajustar de manera precisa las reglas de negocio, tales como los límites de uso por usuario, el sistema de validación híbrida y el control de uso indebido de los espacios.
+
+Este enfoque permite desarrollar el sistema a través de ciclos que incluyen análisis, diseño, implementación y pruebas, entregando al final de cada etapa un avance funcional del software. De esta manera, es posible disminuir los riesgos por cambios de último momento y asegurar que la plataforma se adapte progresivamente a lo que realmente necesita la DDE para operar.
+
+\section{Estándares de Documentación}
+
+Para la elaboración de la documentación técnica del proyecto se adoptan adaptaciones de dos estándares de la familia IEEE, ampliamente utilizados en el ámbito de la ingeniería de software:
+
+\begin{itemize}
+    \item \textbf{IEEE Std 830-1998 [...] \cite{ieee830}}, \emph{Recommended Practice for Software Requirements Specifications}, utilizado como referencia para la especificación de los requerimientos funcionales y no funcionales, así como para la definición de las interfaces externas de entrada y salida del sistema.
+    \item \textbf{IEEE Std 829-1998 [...] \cite{ieee829}}, \emph{Standard for Software Test Documentation}, empleado como base para la elaboración de los planes de prueba, casos de prueba y reportes de ejecución que se aplican durante la fase de evaluación del software.
+\end{itemize}
+
+La aplicación de estos estándares busca unificar el formato de la documentación, facilitando así la revisión por parte del profesor guía y de los usuarios del sistema. De este modo, se asegura la entrega de un producto cuya base técnica siga las buenas prácticas del área informática.
+
+\section{Técnicas y notaciones}
+
+Para el modelado del sistema se emplean las siguientes técnicas y notaciones, seleccionadas en función de las características del problema y de la fase de desarrollo en la que se aplican:
+
+\begin{itemize}
+    \item Se utiliza el estándar \textbf{BPMN (Business Process Model and Notation)} para modelar tanto el proceso actual como el propuesto para la reserva de salas. Esto permite visualizar claramente las diferencias entre ambos flujos y entender cómo el sistema optimiza la gestión del departamento..
+    \item Se utiliza el estándar \textbf{UML 2 (Unified Modeling Language)} para modelar el sistema desde distintas dimensiones. Esto incluye la elaboración de diagramas de casos de uso para definir las funciones según cada actor y diagramas de clases para establecer la estructura estática de la plataforma.
+    \item Se utiliza el \textbf{Modelo Entidad-Relación (MER)} para el diseño conceptual de la base de datos, el cual se traduce posteriormente en un modelo relacional para su implementación definitiva en PostgreSQL.
+    \item Se utilizan \textbf{prototipos de baja y alta fidelidad} para diseñar las interfaces de usuario, lo que permite validar las propuestas de manera temprana con las personas involucradas en el proyecto.
+\end{itemize}
+
+\section{Tecnologías Utilizadas: Herramientas, framework, lenguaje usados en el desarrollo del proyecto}
+
+La elección de las herramientas se basa en criterios de arquitectura que consideran lo que se necesita construir: una aplicación web con integraciones y reglas de negocio sobre datos relacionales. Además, se toma en cuenta que el sistema debe desplegarse en la infraestructura propia de la DDE y la experiencia del equipo de desarrollo. Por esto, se optó por el \textbf{stack PERN (PostgreSQL, Express, React, Node.js)}, sumando otras tecnologías para manejar la persistencia, la seguridad, el diseño y la conexión con servicios externos.
+
+Para el funcionamiento del sistema, se estableció una administración centralizada a través de una única cuenta con rol \textit{admin}. Este usuario estará asociado a un correo institucional UBB creado específicamente para la plataforma, lo que permite conservar el esquema de trabajo que el Departamento ya utiliza.
+
+\subsection*{PostgreSQL}
+
+PostgreSQL es un sistema de gestión de bases de datos relacional, de código abierto, con cumplimiento estricto del modelo ACID y un rico soporte de SQL estándar. Su elección responde a tres factores arquitectónicos relevantes para el dominio del problema. En primer lugar, la integridad referencial y las restricciones declarativas (constraints \texttt{UNIQUE}, \texttt{CHECK} y \texttt{EXCLUDE} sobre rangos temporales) permiten implementar a nivel de motor las reglas de negocio críticas, tales como la prevención de colisiones horarias y los límites de reservas por RUT, evitando condiciones de carrera difíciles de detectar a nivel aplicativo. En segundo lugar, el uso de funciones avanzadas como\texttt{ window functions} , agregaciones y \texttt{Common Table Expressions }(CTE) permite realizar análisis de datos directamente en el motor. Esto facilita la identificación de irregularidades en el proceso de reserva y la generación de reportes históricos detallados. Esto otorga autonomía al sistema, eliminando la dependencia de herramientas externas de Business Intelligence para la gestión administrativa del departamento. En tercer lugar, su carácter de software libre elimina costos de licenciamiento y se alinea con las restricciones económicas del proyecto. \cite{postgresql_docs}
+
+\subsection*{Node.js}
+
+Node.js es un entorno de ejecución de JavaScript orientado al lado del servidor, basado en el motor V8 y caracterizado por un modelo de E/S no bloqueante y orientado a eventos. Esta característica resulta especialmente apropiada para un sistema cuyo perfil de carga es predominantemente de \emph{I/O bound}, dominado por consultas a la base de datos y llamadas HTTP a servicios externos como Google Calendar. La unificación del lenguaje en cliente y servidor reduce el cambio de contexto en el equipo de desarrollo, permite compartir tipos y estructuras entre ambas capas y simplifica las herramientas de construcción y pruebas. \cite{nodejs_docs}
+
+\subsection*{Express.js}
+
+Express.js es un framework web minimalista para Node.js que provee una abstracción liviana sobre el módulo HTTP nativo, basada en una cadena de \emph{middlewares}. Esta arquitectura facilita modularizar preocupaciones transversales (autenticación, validación, registro de eventos, manejo de errores y aplicación de límites de uso) y resulta idónea para implementar el flujo de validación híbrido del sistema, donde una solicitud atraviesa una secuencia ordenada de verificaciones antes de ser aprobada o derivada a revisión administrativa. Su carácter no opinado permite estructurar el backend en capas (controladores, servicios, repositorios) sin imposiciones del framework. \cite{express_docs}
+
+\subsection*{React}
+
+React es una biblioteca para la construcción de interfaces de usuario basada en componentes, con un modelo de renderizado declarativo apoyado en un Virtual DOM. Su elección se justifica por la naturaleza interactiva de las vistas de calendario, donde la disponibilidad de las salas debe reflejarse en tiempo real ante acciones del usuario; el algoritmo de reconciliación de React permite actualizaciones eficientes del DOM sin renderizados completos. La composición por componentes favorece la reutilización entre las vistas de los distintos perfiles de usuario (estudiante, encargada, administrador) y su ecosistema maduro provee soluciones consolidadas para enrutamiento, gestión de estado y comunicación con el backend. \cite{react_docs}
+
+\subsection*{TypeScript}
+
+Se adopta TypeScript tanto en el frontend como en el backend. La introducción de un sistema de tipos estático sobre JavaScript permite detectar defectos en tiempo de compilación, explicita de forma rigurosa las interfaces entre módulos y facilita la refactorización segura del código durante el desarrollo iterativo. El tipado estático complementa, pero no sustituye, las validaciones en tiempo de ejecución ni la batería de pruebas necesarias para verificar el comportamiento del sistema. Adicionalmente, la posibilidad de compartir tipos entre cliente y servidor reduce la divergencia entre los modelos de datos en ambas capas, una fuente común de defectos en sistemas con integraciones HTTP. \cite{typescript_docs}
+
+\subsection*{Sequelize}
+
+Sequelize es un \emph{Object-Relational Mapper} (ORM) para Node.js compatible con PostgreSQL, que provee migraciones versionadas, transacciones, validaciones declarativas y un \emph{query builder} con tipado. Su uso introduce una capa de abstracción que aísla la lógica de negocio de los detalles del dialecto SQL y mejora la mantenibilidad del código. El acceso a datos a través del ORM y de consultas parametrizadas, frente a la concatenación ad hoc de cadenas SQL, contribuye a mitigar el riesgo de inyección SQL. Las migraciones versionadas resultan particularmente relevantes en un desarrollo iterativo, donde el esquema de la base de datos evoluciona a lo largo de las iteraciones, asegurando que los entornos de desarrollo, pruebas y producción mantengan la consistencia estructural. \cite{sequelize_docs}
+
+\newpage
+\subsection*{Tailwind CSS}
+
+Tailwind CSS es un framework de estilos basado en un enfoque \emph{utility-first}, que provee clases atómicas componibles directamente sobre el marcado. Este enfoque se alinea con la naturaleza compositiva de React, evita la generación de hojas de estilos paralelas y permite mantener la consistencia visual mediante la configuración centralizada del sistema de diseño (tipografía, espaciados, paleta de colores). El proceso de \emph{purging} en construcción elimina las clases no utilizadas, generando archivos CSS finales reducidos. \cite{tailwind_docs}
+
+\subsection*{JSON Web Tokens (JWT) y Bcrypt}
+
+Para la autenticación, los usuarios validan su identidad frente al mecanismo institucional de la Universidad del Bío-Bío. Tras una verificación exitosa, el backend entrega al cliente un token JWT firmado, que se envía en las peticiones siguientes para acreditar la sesión sin depender de un almacenamiento pesado de sesiones en el servidor, acorde a una API cliente-servidor. Si en algún caso la aplicación debe guardar una contraseña en su propia base de datos (por ejemplo, una cuenta de servicio o un acceso que no usa el inicio de sesión del campus), se utiliza Bcrypt: la contraseña no se guarda ``tal cual'' en la base de datos, sino mediante un proceso estándar que oculta el texto original, a diferencia de enfoques antiguos como MD5 o SHA-1, que hoy no se consideran apropiados para este fin.
+\cite{jwt_rfc},\cite{bcrypt_paper}
+
+\subsection*{Google Calendar API (\texttt{googleapis})}
+
+La integración con Google Calendar se implementa mediante la librería oficial \texttt{googleapis} para Node.js, la cual permite autorizar el acceso al calendario, renovar dicha autorización cuando corresponda y llevar a cabo la creación, actualización y eliminación de eventos sin desarrollar manualmente cada interacción con la API de Google. El uso de la librería oficial contribuye, además, a mantener la compatibilidad ante eventuales cambios del servicio y a atender las directrices que Google establece para integraciones de esta naturaleza. \cite{google_api_docs}
+
+\subsection*{Git y GitHub}
+
+Para el control de versiones se utiliza Git como sistema distribuido y GitHub como repositorio remoto, lo que permite colaborar, conservar el historial de cambios, revisar el código mediante \emph{pull requests} y respaldar el trabajo del equipo durante el desarrollo. \cite{git_docs},\cite{github_docs}
+
+\newpage
+\vspace{0.1 cm}
+\subsection*{Resumen del stack tecnológico}
+
+Se optó por trabajar con un stack homogéneo en JavaScript/TypeScript, lo que facilita el desarrollo al compartir el mismo lenguaje tanto en el cliente como en el servidor. Esta decisión es clave para un backend que requiere procesar un alto volumen de datos de forma eficiente. Además, el uso de TypeScript y un ORM tipado aporta una capa de seguridad extra, haciendo que el código sea más ordenado y fácil de mantener a largo plazo.
+
+\vspace{0.3 cm}
+\begin{table}[H]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{| m{3cm} | m{3cm} | m{3cm} | m{5cm} |}
+\hline
+\textbf{Tecnología} & \textbf{Categoría} & \textbf{Versión} & \textbf{Rol en el sistema} \\ \hline
+
+PostgreSQL & Base de datos relacional & Versión estable (v14 o superior) & Persistencia, integridad referencial y reglas de negocio a nivel de motor. \\ \hline
+
+Node.js & Entorno de ejecución backend & LTS (v18 o superior) & Plataforma de ejecución del servidor. \\ \hline
+
+Express.js & Framework web backend & v4.18 o superior & Pipeline de middlewares, ruteo y orquestación HTTP. \\ \hline
+
+React & Librería frontend & v18 o superior & Construcción de la interfaz de usuario por componentes. \\ \hline
+
+TypeScript & Lenguaje (superset de JS) & v5 o superior & Tipado estático en frontend y backend. \\ \hline
+
+Sequelize & ORM & v6 o superior & Mapeo objeto-relacional, migraciones y transacciones. \\ \hline
+
+Tailwind CSS & Framework de estilos & v3 o superior & Sistema de diseño utility-first. \\ \hline
+
+JSON Web Tokens & Estándar de autenticación & RFC 7519 & Manejo de sesiones stateless cliente-servidor. \\ \hline
+
+Bcrypt & Función de hashing & v5 o superior & Almacenamiento seguro de credenciales. \\ \hline
+
+googleapis & Cliente Google API & Versión estable & Integración con Google Calendar. \\ \hline
+
+Git / GitHub & Control de versiones & Git v2 o superior & Versionado distribuido y colaboración. \\ \hline
+
+Build tool frontend (Vite) & Empaquetador & v5 o superior & Construcción del bundle de producción. \\ \hline
+
+Estrategia de despliegue & Infraestructura & Docker / PM2 / Nginx & Ejecución del sistema en servidor de la DDE. \\ \hline
+
+Mecanismo SSO institucional & Autenticación federada & OAuth2 / SAML / LDAP UBB & Validación contra el directorio institucional. \\ \hline
+
+\end{tabular}
+}
+\caption{Resumen del stack tecnológico utilizado en el desarrollo del proyecto.}
+\end{table}

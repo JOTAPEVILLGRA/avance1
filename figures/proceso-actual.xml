@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  id="Definitions_proceso_actual"
+  targetNamespace="http://bpmn.io/schema/bpmn">
+
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Pool_principal" name="Proceso Actual de Reserva de Salas" processRef="Process_1" />
+  </bpmn:collaboration>
+
+  <bpmn:process id="Process_1" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_Solicitante" name="Solicitante (Estudiante / Docente)" />
+      <bpmn:lane id="Lane_Encargada" name="Encargada de Salas" />
+      <bpmn:lane id="Lane_Encargado" name="Encargado del Departamento" />
+    </bpmn:laneSet>
+
+    <bpmn:startEvent id="StartEvent_1" name="Necesidad de&#10;reserva" />
+
+    <bpmn:task id="Task_Acudir" name="Acudir presencialmente&#10;a la oficina" />
+    <bpmn:task id="Task_Solicitar" name="Solicitar reserva&#10;(fecha, sala, horario)" />
+    <bpmn:task id="Task_SolicitarCambio" name="Solicitar modificación&#10;o cancelación" />
+    <bpmn:exclusiveGateway id="Gateway_Cambio" name="¿Requiere&#10;cambio?" />
+    <bpmn:endEvent id="EndEvent_Uso" name="Uso de la sala" />
+
+    <bpmn:task id="Task_Registrar" name="Registrar solicitud&#10;manualmente" />
+    <bpmn:task id="Task_Calendar" name="Ingresar en&#10;Google Calendar" />
+    <bpmn:task id="Task_Verificar" name="Verificar disponibilidad&#10;en calendario" />
+    <bpmn:exclusiveGateway id="Gateway_Disponible" name="¿Hay&#10;disponibilidad?" />
+    <bpmn:task id="Task_Confirmar" name="Confirmar y&#10;registrar reserva" />
+    <bpmn:task id="Task_SinCupo" name="Informar al solicitante&#10;que no hay cupo" />
+    <bpmn:task id="Task_NotificarConf" name="Notificar confirmación&#10;al solicitante" />
+    <bpmn:task id="Task_ProcesarCambio" name="Procesar modificación&#10;o cancelación" />
+    <bpmn:exclusiveGateway id="Gateway_Excepcional" name="¿Solicitud&#10;excepcional?" />
+
+    <bpmn:task id="Task_RevisarExcepcion" name="Revisar solicitud&#10;excepcional" />
+    <bpmn:exclusiveGateway id="Gateway_Autoriza" name="¿Autoriza?" />
+
+    <bpmn:sequenceFlow id="Flow_01" sourceRef="StartEvent_1" targetRef="Task_Acudir" />
+    <bpmn:sequenceFlow id="Flow_02" sourceRef="Task_Acudir" targetRef="Task_Solicitar" />
+    <bpmn:sequenceFlow id="Flow_03" sourceRef="Task_Solicitar" targetRef="Task_Registrar" />
+    <bpmn:sequenceFlow id="Flow_04" sourceRef="Task_Registrar" targetRef="Task_Calendar" />
+    <bpmn:sequenceFlow id="Flow_05" sourceRef="Task_Calendar" targetRef="Task_Verificar" />
+    <bpmn:sequenceFlow id="Flow_06" sourceRef="Task_Verificar" targetRef="Gateway_Disponible" />
+    <bpmn:sequenceFlow id="Flow_07" sourceRef="Gateway_Disponible" targetRef="Gateway_Excepcional" name="Sí" />
+    <bpmn:sequenceFlow id="Flow_08" sourceRef="Gateway_Disponible" targetRef="Task_SinCupo" name="No" />
+    <bpmn:sequenceFlow id="Flow_09" sourceRef="Task_SinCupo" targetRef="Task_Acudir" name="Reinicia proceso" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Gateway_Excepcional" targetRef="Task_RevisarExcepcion" name="Sí" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Gateway_Excepcional" targetRef="Task_Confirmar" name="No" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Task_RevisarExcepcion" targetRef="Gateway_Autoriza" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Gateway_Autoriza" targetRef="Task_Confirmar" name="Sí" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Gateway_Autoriza" targetRef="Task_SinCupo" name="No (rechaza)" />
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="Task_Confirmar" targetRef="Task_NotificarConf" />
+    <bpmn:sequenceFlow id="Flow_16" sourceRef="Task_NotificarConf" targetRef="Gateway_Cambio" />
+    <bpmn:sequenceFlow id="Flow_17" sourceRef="Gateway_Cambio" targetRef="Task_SolicitarCambio" name="Sí" />
+    <bpmn:sequenceFlow id="Flow_18" sourceRef="Gateway_Cambio" targetRef="EndEvent_Uso" name="No" />
+    <bpmn:sequenceFlow id="Flow_19" sourceRef="Task_SolicitarCambio" targetRef="Task_ProcesarCambio" />
+    <bpmn:sequenceFlow id="Flow_20" sourceRef="Task_ProcesarCambio" targetRef="Task_Registrar" name="Reevalúa" />
+
+  </bpmn:process>
+
+</bpmn:definitions>

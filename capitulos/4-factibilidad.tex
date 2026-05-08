@@ -1,0 +1,269 @@
+En este capítulo se evalúa si el proyecto es viable a través de tres áreas fundamentales: técnica, operativa y económica. Para cada una se analizan los recursos disponibles, las posibles limitaciones y los riesgos, entregando así una visión clara que respalda la decisión de desarrollar la solución propuesta.
+
+
+\section{Factibilidad Técnica}
+
+La factibilidad técnica permite determinar si los recursos humanos, de software y de hardware son suficientes para el desarrollo y puesta en marcha del sistema. Este análisis asegura que las tecnologías seleccionadas sean compatibles con el entorno institucional y que la infraestructura de la DDE sea capaz de alojar la solución. Al utilizar herramientas de código abierto y bien documentadas, se garantiza la viabilidad técnica del proyecto y su mantenimiento a largo plazo.
+
+\subsection*{Recursos humanos}
+El equipo de trabajo está compuesto por 2 estudiantes de Ingeniería Civil en Informática de la Universidad del Bío-Bío. Dado que el proyecto se enfoca en la gestión de información mediante aplicaciones web, el equipo cuenta con competencias técnicas suficientes para afrontar la implementación del stack tecnológico definido, el cual integra PostgreSQL, Express, React, Node.js y TypeScript. Cabe destacar que el equipo posee experiencia previa en el desarrollo de proyectos con tecnologías similares, lo que facilita la adopción de buenas prácticas y optimiza los tiempos de implementación. Además, se cuenta con el apoyo y la guía de un profesor del Departamento de Sistemas de Información.
+
+\subsection*{Software}
+Todas las herramientas, frameworks y librerías seleccionadas para el proyecto corresponden a software libre o de código abierto. Al contar con comunidades activas y abundante documentación, se reducen los riesgos asociados al aprendizaje y la resolución de problemas durante el desarrollo. El detalle del software requerido se resume en la Tabla~\ref{tab:swDesarrollo}
+
+\vspace{0.5 cm}
+\begin{table}[H]
+   \renewcommand{\arraystretch}{2}
+    \begin{center}
+        \begin{tabular}{ | m{5cm} | m{8cm} | }
+            \hline
+            \textbf{Requerimiento} & \textbf{Descripción} \\ \hline
+            Sistema operativo & Windows 10/11, Linux (Ubuntu 20.04 o superior) o macOS. \\ \hline
+            Entorno de ejecución & Node.js LTS (Versión 20.x o superior). \\ \hline
+            Motor de base de datos & PostgreSQL (Versión 15 o superior). \\ \hline
+            Editor de código & Visual Studio Code con soporte para TypeScript y extensiones de desarrollo web. \\ \hline
+            Control de versiones & Git con repositorio remoto alojado en GitHub. \\ \hline
+            Cliente HTTP de pruebas & Postman o Insomnia para el testeo de endpoints de la API. \\ \hline
+            Cliente de base de datos & DBeaver o pgAdmin para la gestión y visualización de datos. \\ \hline
+            Navegador & Versiones recientes de Google Chrome, Mozilla Firefox, Microsoft Edge o Brave. \\ \hline
+            Conexión a internet & Requerida para la gestión del repositorio, integración con Google Calendar API y descarga de dependencias mediante npm. \\ \hline
+        \end{tabular}
+        \caption{Especificación de software requerido en el desarrollo del proyecto.}
+        \label{tab:swDesarrollo}
+    \end{center}
+\end{table}
+
+\newpage
+Respecto al equipamiento técnico, los integrantes del equipo disponen de computadores personales con capacidades suficientes para ejecutar de forma simultánea el entorno de desarrollo, el motor de base de datos local y las herramientas de pruebas necesarias. Los requerimientos técnicos utilizados se detallan en la Tabla~\ref{tab:hwDesarrollo}
+
+\vspace{0.5 cm}
+\begin{table}[H]
+    \begin{center}
+        \begin{tabular}{ | m{5cm} | m{8cm} | }
+            \hline
+            \textbf{Requerimiento} & \textbf{Descripción} \\ \hline
+            Procesador & Intel Core i5 / AMD Ryzen 5 o superior. \\ \hline
+            Memoria RAM & 8 GB (mínimo recomendado), 16 GB (deseable para multitarea). \\ \hline
+            Almacenamiento & Al menos 50 GB de espacio disponible en unidad de estado sólido (SSD). \\ \hline
+            Resolución de pantalla & 1366 x 768 px o superior. \\ \hline
+            Conexión a internet & Banda ancha estable para el trabajo colaborativo en GitHub y la gestión de APIs externas. \\ \hline
+        \end{tabular}
+        \caption{Especificación de hardware requerido en el desarrollo del proyecto.}
+        \label{tab:hwDesarrollo}
+    \end{center}
+\end{table}
+
+Para el \textbf{hardware del servidor}, la Dirección de Desarrollo Estudiantil dispone de la infraestructura de hosting institucional sobre la cual se realizará el despliegue del sistema. La Tabla~\ref{tab:hwServidor} consolida los requerimientos estimados; las especificaciones definitivas dependen de la información que entregue la institución.
+
+\begin{table}[H]
+    \begin{center}
+        \begin{tabular}{ | m{5cm} | m{8cm} | }
+            \hline
+            \textbf{Requerimiento} & \textbf{Descripción} \\ \hline
+            Sistema operativo del servidor & Servidor basado en Linux (distribución Ubuntu Server o similar) proporcionado por la DDE. \\ \hline
+            Procesador & Arquitectura x86\_64 con al menos 2 núcleos virtuales (vCPU). \\ \hline
+            Memoria RAM & Mínimo 2 GB de RAM (4 GB recomendados para procesos de build y concurrencia). \\ \hline
+            Almacenamiento & 20 GB de espacio en disco de estado sólido para la aplicación y registros. \\ \hline
+            Conectividad & Subdominio institucional bajo el dominio \texttt{ubiobio.cl} con certificado de seguridad TLS/SSL.\\ \hline
+            Respaldos & Según política de la DDE, con una frecuencia de respaldo diaria para la base de datos. \\ \hline
+        \end{tabular}
+        \caption{Especificación de hardware del servidor requerido para la operación del sistema en producción.}
+        \label{tab:hwServidor}
+    \end{center}
+\end{table}
+
+Luego de analizar los puntos anteriores, se concluye que el proyecto es técnicamente factible. Esta viabilidad se sustenta en que el equipo de trabajo posee las competencias necesarias y experiencia previa en proyectos con un stack tecnológico similar. Además, todas las herramientas de software requeridas son de código abierto y cuentan con una comunidad activa para soporte. Finalmente, el hardware de desarrollo se encuentra disponible y los recursos necesarios para la puesta en marcha del sistema pueden ser coordinados directamente con la Dirección de Desarrollo Estudiantil.
+
+\section{Factibilidad Operativa}
+
+La factibilidad operativa evalúa qué tan preparados están tanto el cliente como los usuarios finales para adoptar el sistema y sacarle provecho una vez que esté en funcionamiento.
+
+\subsection*{Perspectiva del cliente}
+El Departamento de Artes, Cultura y Comunicación valida la utilidad de la solución propuesta, reconociendo que el sistema responde directamente a sus necesidades operativas de gestión y reserva de espacios. Esto se debe a que el proyecto nace para resolver problemas reales y críticos de su día a día, como la lentitud de los procesos manuales y los roces que genera la falta de transparencia en la asignación de salas. Durante el proceso, el departamento ha colaborado activamente entregando información sobre cómo trabajan actualmente y se ha comprometido a facilitar la infraestructura necesaria para que el sistema opere en sus servidores.
+
+\subsection*{Perspectiva de los usuarios}
+Los usuarios principales (estudiantes, docentes y administrativos) ya forman parte de una comunidad universitaria que usa herramientas digitales constantemente, como el correo institucional, la intranet y Google Calendar. Esto es una gran ventaja, ya que significa que ya tienen las habilidades básicas necesarias. Al ser una aplicación web intuitiva y adaptable a móviles, no será necesario realizar capacitaciones largas o complejas para que empiecen a usarla.
+
+El proyecto es operativamente factible gracias al respaldo del Departamento de Artes, Cultura y Comunicación. La disposición de la encargada de salas para validar avances asegura que las reglas del sistema se ajusten a la realidad de la unidad. Además, los usuarios cuentan con las competencias digitales necesarias y se ha establecido un canal de retroalimentación constante para el resto del desarrollo.
+
+\section{Factibilidad Económica}
+
+Esta sección analiza la viabilidad financiera del proyecto considerando los costos de desarrollo, despliegue y mantenimiento. Las estimaciones se basan en valores referenciales del mercado chileno para un perfil de desarrollador junior, proyectados a los seis meses de duración del plan de trabajo. Aquellos datos que dependen de definiciones institucionales o de la Dirección de Desarrollo Estudiantil se señalan con marcadores explícitos. 
+
+En cuanto a las licencias de software, el uso de herramientas de código abierto evita costos directos por licenciamiento, tal como se muestra en la Tabla~\ref{tab:licencia}
+
+\begin{table}[H]
+    \begin{center}
+    \vspace{0.5 cm}
+    \small
+    \renewcommand{\arraystretch}{2}
+        \begin{tabular}{ | l | l | l | }
+            \hline
+            \textbf{Software} & \textbf{Licencia} & \textbf{Costo} \\ \hline
+            PostgreSQL & PostgreSQL License & \$0 \\ \hline
+            Node.js & MIT & \$0 \\ \hline
+            Express.js & MIT & \$0 \\ \hline
+            React & MIT & \$0 \\ \hline
+            TypeScript & Apache 2.0 & \$0 \\ \hline
+            Sequelize & MIT & \$0 \\ \hline
+            Tailwind CSS & MIT & \$0 \\ \hline
+            JSON Web Token (jsonwebtoken) & MIT & \$0 \\ \hline
+            Bcrypt (bcrypt-node) & MIT & \$0 \\ \hline
+            googleapis & Apache 2.0 & \$0 \\ \hline
+            Google Calendar API & Tier institucional gratuito & \$0 \\ \hline
+            Git & GPL v2 & \$0 \\ \hline
+            GitHub (repositorio público o académico) & Plan gratuito / educacional & \$0 \\ \hline
+            \textbf{Total} &  & \textbf{\$0} \\ \hline
+        \end{tabular}
+        \caption{Licencias de software utilizadas en el proyecto y su costo asociado.}
+        \label{tab:licencia}
+    \end{center}
+\end{table}
+
+\newpage
+En cuanto al \textbf{hosting y dominio}, la infraestructura de despliegue es proporcionada por la Dirección de Desarrollo Estudiantil sin costo adicional para el proyecto. El sistema se publicará bajo un subdominio institucional del dominio \texttt{ubiobio.cl}, también sin costo. La Tabla~\ref{tab:hosting} resume estos elementos.
+
+\begin{table}[H]
+    \begin{center}
+        \begin{tabular}{ | l | l | l | }
+            \hline
+            \textbf{Ítem} & \textbf{\$ mensual aprox. en CLP} & \textbf{\$ anual aprox. en CLP} \\ \hline
+            Hosting institucional (DDE) & \$0 & \$0 \\ \hline
+            Subdominio bajo \texttt{ubiobio.cl} & \$0 & \$0 \\ \hline
+            Certificado TLS institucional & \$0 & \$0 \\ \hline
+            \textbf{Total} & \textbf{\$0} & \textbf{\$0} \\ \hline
+        \end{tabular}
+        \caption{Costo de hosting y dominio para la explotación del sistema.}
+        \label{tab:hosting}
+    \end{center}
+\end{table}
+
+Respecto al \textbf{recurso humano}, el costo de desarrollo se determina mediante la valorización del trabajo realizado por dos desarrolladores con perfil junior durante el periodo de seis meses establecido en el plan de trabajo. 
+
+Para este cálculo, se utiliza como referencia un sueldo mensual estándar del mercado chileno para desarrolladores en formación, lo que permite dimensionar el valor comercial del software entregado. Cabe destacar que, al tratarse de un proyecto de título, este monto representa un beneficio directo para el Departamento de Artes, Cultura y Comunicación, lo que se traduce en un ahorro directo para la universidad al no existir costos asociados a la contratación de personal especializado. Los detalles de esta valorización se resumen en la \textbf{Tabla 4.6}.
+
+\begin{table}[H]
+    \begin{center}
+        \begin{tabular}{ | m{2.5cm} | m{2cm} | m{4.5cm} | m{4.5cm} | }
+            \hline
+            \textbf{Recurso humano} & \textbf{Cantidad} & \textbf{Sueldo mensual aprox. CLP} & \textbf{Costo total proyecto (6 meses) CLP} \\ \hline
+            Desarrollador junior (estudiante ICI) & 2 & \$900.000 (referencial mercado chileno) & \$10.800.000 (estimación referencial) \\ \hline
+            \textbf{Total RRHH} &  &  & \textbf{\$10.800.000} \\ \hline
+        \end{tabular}
+        \caption{Cálculo del costo de recursos humanos para el desarrollo del proyecto.}
+        \label{tab:rrhh}
+    \end{center}
+\end{table}
+
+\subsection{Flujo de caja}
+
+Para evaluar la viabilidad económica se utiliza el Valor Actual Neto (VAN), proyectando el flujo de caja a cinco años desde la inversión inicial. Los ingresos se calculan según el ahorro institucional por la automatización de procesos (horas administrativas liberadas), mientras que los costos recurrentes contemplan los servicios y la mantención del sistema durante su operación.
+
+\newpage
+La cuantificación del ahorro se basa en datos obtenidos vía Ley de Transparencia N°20.285 de la Universidad del Bío-Bío~\footnote{Portal de Transparencia UBB: \url{https://www.ubiobio.cl/transparencia/?4354}}, donde la encargada de salas percibe un haber bruto mensual de \$1.215.161. Para una jornada de 44 horas semanales ($44 \times 4{,}33 \approx 191$ horas mensuales), el valor hora administrativa se calcula en:
+
+\begin{equation}
+    \text{Valor hora} = \frac{\$1.215.161}{44 \times 4{,}33} = \frac{\$1.215.161}{191} \approx \$6.362 \text{ CLP/hora}
+    \label{eq:valorHora}
+\end{equation}
+
+El levantamiento de información determinó que la encargada dedica 5 horas semanales a la gestión manual de reservas. Al automatizar procesos como la verificación de disponibilidad y el registro, estas horas se liberan íntegramente, traduciéndose en el siguiente ahorro anual:
+
+\begin{equation}
+    \text{Ahorro anual} = \$1.215.161 \times 12 \times \frac{5}{44} = \$14.581.932 \times 0{,}1136 \approx \$1.657.038\text{ CLP/año}
+    \label{eq:ahorroAnual}
+\end{equation}
+
+Respecto a los costos recurrentes, el sistema no contempla gastos de soporte ni mantención anual, ya que operará sobre la infraestructura de la Dirección de Desarrollo Estudiantil. Al ser un proyecto de título, no existe un vínculo contractual posterior al egreso, por lo que el único costo identificado es el esfuerzo de desarrollo como inversión inicial, detallado en la Tabla~\ref{tab:cajaflujo}.
+
+\begin{table}[H]
+    \begin{center}
+    \footnotesize
+        \begin{tabular}{ | m{3.2cm} | m{2cm} | m{1.7cm} | m{1.7cm} | m{1.7cm} | m{1.7cm} | m{1.7cm} | }
+            \hline
+            \textbf{Concepto} & \textbf{Año 0} & \textbf{Año 1} & \textbf{Año 2} & \textbf{Año 3} & \textbf{Año 4} & \textbf{Año 5} \\ \hline
+            (+) Ahorro horas administrativas & 0 & \$1.657.038 & \$1.657.038 & \$1.657.038 & \$1.657.038 & \$1.657.038 \\ \hline
+            (+) Ahorro por reducción de errores y reagendamientos & 0 & \$0 & \$0 & \$0 & \$0 & \$0 \\ \hline
+            \textbf{Total Ingresos (Beneficios)} & \textbf{0} & \textbf{\$1.657.038} & \textbf{\$1.657.038} & \textbf{\$1.657.038} & \textbf{\$1.657.038} & \textbf{\$1.657.038} \\ \hline
+            (-) Inversión en desarrollo (RRHH) & \$10.800.000 & 0 & 0 & 0 & 0 & 0 \\ \hline
+            (-) Hosting y dominio & 0 & \$0 & \$0 & \$0 & \$0 & \$0 \\ \hline
+            (-) Licencias de software & 0 & \$0 & \$0 & \$0 & \$0 & \$0 \\ \hline
+            (-) Soporte y mantención anual & 0 & \$0 & \$0 & \$0 & \$0 & \$0 \\ \hline
+            \textbf{Total Costos} & \textbf{\$10.800.000} & \textbf{\$0} & \textbf{\$0} & \textbf{\$0} & \textbf{\$0} & \textbf{\$0} \\ \hline
+            \textbf{Flujo neto $F_t$} & \textbf{-\$10.800.000} & \textbf{\$1.657.038} & \textbf{\$1.657.038} & \textbf{\$1.657.038} & \textbf{\$1.657.038} & \textbf{\$1.657.038} \\ \hline
+        \end{tabular}
+        \caption{Flujo de caja proyectado a cinco años para la implementación del sistema.}
+        \label{tab:cajaflujo}
+    \end{center}
+\end{table}
+
+\newpage
+\subsection{Cálculo del V.A.N}
+
+El Valor Actual Neto (VAN) corresponde a la sumatoria de los flujos de caja descontados a una tasa $K$, restada la inversión inicial $I_0$, según la Ecuación~\ref{eq:van}.
+
+\begin{equation}
+    VAN = -I_0 + \sum_{t=1}^{n} \frac{F_t}{(1 + K)^t}
+    \label{eq:van}
+\end{equation}
+
+Los términos de la fórmula se especifican en la Tabla~\ref{tab:terminosVAN}.
+
+\begin{table}[H]
+    \begin{center}
+        \begin{tabular}{ | m{2cm} | m{10cm} | }
+            \hline
+            \textbf{Término} & \textbf{Significado} \\ \hline
+            $t$ & Intervalo de tiempo (año). \\ \hline
+            $n$ & Duración del horizonte de evaluación, en años. En este proyecto se considera $n = 5$. \\ \hline
+            $I_0$ & Inversión inicial $(t = 0)$, correspondiente al costo total de desarrollo. \\ \hline
+            $K$ & Tasa de descuento. En este proyecto se utiliza $K = 10\%$, valor estándar para proyectos académicos. \\ \hline
+            $F_t$ & Flujo de caja neto obtenido en el intervalo de tiempo $t$. \\ \hline
+        \end{tabular}
+        \caption{Descripción de los términos de la fórmula de VAN.}
+        \label{tab:terminosVAN}
+    \end{center}
+\end{table}
+
+A partir del flujo de caja proyectado, se calcula el VAN aplicando la tasa de descuento del 10\%. La Tabla~\ref{tab:calculoVAN} expresa los flujos descontados año a año con los datos disponibles.
+
+\begin{table}[H]
+    \begin{center}
+        \begin{tabular}{ | m{4cm} | m{8cm} | }
+            \hline
+            \textbf{Año} & \textbf{Flujo descontado} \\ \hline
+            Año 0 & $-\$10.800.000 \,/\, (1+0{,}10)^0 = -\$10.800.000$ \\ \hline
+            Año 1 & $\$1.657.038 \,/\, (1+0{,}10)^1 = \$1.506.398$ \\ \hline
+            Año 2 & $\$1.657.038 \,/\, (1+0{,}10)^2 = \$1.369.452$ \\ \hline
+            Año 3 & $\$1.657.038 \,/\, (1+0{,}10)^3 = \$1.244.957$ \\ \hline
+            Año 4 & $\$1.657.038 \,/\, (1+0{,}10)^4 = \$1.131.779$ \\ \hline
+            Año 5 & $\$1.657.038 \,/\, (1+0{,}10)^5 = \$1.028.890$ \\ \hline
+            \textbf{VAN (10\%)} & \textbf{-\$4.518.524} \\ \hline
+        \end{tabular}
+        \caption{Cálculo del Valor Actual Neto del proyecto a cinco años con tasa de descuento del 10\%.}
+        \label{tab:calculoVAN}
+    \end{center}
+\end{table}
+
+\newpage
+El resultado del VAN con la inversión inicial considerada es \textbf{negativo} ($-\$4.518.524$), lo que indicaría, bajo un análisis exclusivamente numérico, que el proyecto no genera valor económico suficiente para recuperar la inversión. Sin embargo, debe considerarse que la inversión asignada al desarrollo (\$10.800.000) corresponde a una \textbf{valorización teórica} del esfuerzo de los dos estudiantes tesistas, basada en sueldos referenciales de mercado para desarrolladores junior. 
+
+
+En la práctica, dicho monto \textbf{no constituye un desembolso real} para la institución, puesto que el desarrollo del sistema se enmarca dentro de las actividades propias del proyecto de título, sin mediar una relación contractual remunerada.
+
+En este contexto, si se excluye la inversión inicial por no representar un costo efectivo para el Departamento de Artes, Cultura y Comunicación, el VAN se recalcula de la siguiente forma:
+
+\begin{equation}
+    VAN_{\text{efectivo}} = \$0 + \sum_{t=1}^{5} \frac{\$1.657.038}{(1+0{,}10)^t} = \textbf{\$6.281.476}
+    \label{eq:vanEfectivo}
+\end{equation}
+
+El VAN efectivo de \$6.281.476 refleja que el flujo de beneficios acumulados, descontados a la tasa del 10\%, supera ampliamente cualquier costo tangible en que incurra la institución. Este resultado positivo permite afirmar que el proyecto es \textbf{económicamente viable desde la perspectiva institucional}, ya que los ahorros generados por la automatización del proceso de reservas (equivalentes al costo de oportunidad de 5 horas semanales de la encargada de salas) justifican con creces la implementación de la plataforma.
+
+\section{Conclusión de Factibilidad}
+
+A partir del análisis presentado en las secciones anteriores, se concluye que el proyecto es \textbf{técnica y operativamente factible}. Desde el punto de vista técnico, se cuenta con las competencias del equipo, con un stack tecnológico de libre uso ampliamente respaldado por sus comunidades y con la disponibilidad de hardware tanto para el desarrollo como para la explotación del sistema. Desde el punto de vista operativo, el cliente reconoce explícitamente la importancia del proyecto, los usuarios disponen de las competencias mínimas requeridas para utilizar la plataforma y se ha establecido un canal directo de retroalimentación durante el desarrollo iterativo.
+
+Respecto de la \textbf{factibilidad económica}, los costos directos por licenciamiento e infraestructura son nulos gracias a la adopción de tecnologías de código abierto y a la disponibilidad de la infraestructura institucional. El costo de soporte y mantención anual también es nulo, dado el carácter empotrado del sistema y la inexistencia de un vínculo contractual de mantención con los desarrolladores tras el egreso. Utilizando información obtenida del Portal de Transparencia de la Universidad del Bío-Bío (Ley N°20.285) (total de haberes brutos de la encargada de salas de \$1.215.161 mensuales, jornada de 44 horas semanales y una dedicación de 5 horas semanales a tareas de reserva), se cuantificó un ahorro anual institucional de \$1.657.038. Con estos datos se proyectó un flujo de caja a cinco años y se calculó un VAN efectivo de \textbf{\$6.281.476} (excluyendo la inversión en desarrollo por no constituir un desembolso real de la institución), valor que confirma la viabilidad económica del proyecto.
+
+En consecuencia, el desarrollo del Sistema Integral de Gestión y Optimización de Espacios Físicos para el Departamento de Artes, Cultura y Comunicación de la Universidad del Bío-Bío se considera \textbf{factible en sus tres dimensiones} (técnica, operativa y económica) y se recomienda la continuación del proyecto.

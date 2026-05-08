@@ -1,0 +1,172 @@
+El presente capítulo tiene por objetivo contextualizar el proyecto de título, presentando la institución en la que se enmarca, los procesos asociados al ámbito del trabajo y la problemática identificada que motiva su desarrollo. A continuación, se presenta la propuesta de solución, se analizan los principales trabajos realizados en el área, se justifica la necesidad del proyecto y de la iniciativa y se definen los objetivos generales y específicos que guían la ejecución del mismo. Finalmente, se describen las actividades planificadas para alcanzar dichos objetivos y se detalla la estructura organizacional.
+
+\section{Presentación del área y su problemática}
+
+En esta sección se describe el contexto organizacional en el cual se desarrolla el proyecto, abordando tanto la institución como el área específica de estudio. Asimismo, se presentan los procesos actuales relacionados con la gestión de reservas de salas y, finalmente, se identifica y analiza la problemática que justifica el desarrollo del sistema propuesto.
+
+\subsection{Presentación de la Empresa}
+
+La institución principal del proyecto es la Universidad del Bío-Bío, entidad de educación superior estatal y pública orientada a la formación académica, la investigación y la vinculación con el medio. La universidad cuenta con sedes en las regiones del Biobío y Ñuble, y tiene como misión la creación y transmisión del conocimiento, promoviendo valores como la responsabilidad social, la equidad y la excelencia académica.
+
+El proyecto se desarrolla específicamente en la Dirección de Desarrollo Estudiantil (DDE), dentro del Departamento de Artes, Cultura y Comunicación, la cual es la área encargada de fomentar el desarrollo integral de los estudiantes mediante actividades artísticas, culturales y formativas. Este departamento administra diversas salas especializadas, como salas de ensayo, grabación, expresión corporal y multitareas, las cuales son utilizadas tanto en actividades académicas como extracurriculares, por lo que su gestión resulta fundamental para asegurar su disponibilidad y un uso equitativo por parte de la comunidad universitaria.
+
+\subsection{Presentación de los procesos del ámbito del proyecto en la Empresa}
+
+Actualmente, el proceso de reserva de salas en el Departamento de Artes, Cultura y Comunicación se realiza de manera manual y presencial, apoyado parcialmente por el uso de Google Calendar. En la Figura~\ref{fig:procesoActual} se presenta el modelo del proceso de negocio actual, en notación BPMN, donde se observa la secuencia de actividades que se llevan a cabo desde la solicitud de la reserva hasta el uso efectivo de la sala.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.3]{bpmn_reservas.jpeg}
+    \caption{BPMN del procedimiento actual de reserva de salas en el Departamento de Artes, Cultura y Comunicación.}
+    \label{fig:procesoActual}
+\end{figure}
+
+A continuación, se describen los pasos principales del proceso actual:
+
+\begin{enumerate}
+    \item \textbf{Solicitud de reserva:} el usuario (estudiante, docente o grupo) acude presencialmente a la oficina de la encargada de salas para solicitar una reserva.
+    \item \textbf{Verificación de disponibilidad:} la disponibilidad de las salas es revisada manualmente por la encargada, quien consulta el calendario para determinar si el horario solicitado se encuentra disponible.
+    \item \textbf{Confirmación de la reserva:} si existe disponibilidad, la reserva es confirmada; en caso contrario, se solicita al usuario modificar su solicitud.
+     \item \textbf{Registro de la solicitud:} la encargada registra la reserva de forma manual y posteriormente la ingresa en Google Calendar como apoyo para la organización de los horarios.
+    \item \textbf{Modificación o cancelación:} cualquier cambio en la reserva debe realizarse nuevamente de forma presencial, generando dependencia del personal administrativo.
+    \item \textbf{Uso de la sala:} una vez asignada la sala, no existe un mecanismo automatizado de control o seguimiento del uso efectivo del espacio.
+    \newpage
+    \item \textbf{Registro histórico:} no existe un sistema centralizado que permita almacenar y analizar de forma estructurada el historial de reservas, lo que limita la generación de reportes y la toma de decisiones.
+\end{enumerate}
+
+Este proceso involucra principalmente a los usuarios (estudiantes y docentes) y a la encargada administrativa del área, siendo altamente dependiente de la intervención humana.
+
+\subsection{Descripción del Problema}
+
+Tras analizar los procesos actuales, se detectaron puntos críticos que comprometen tanto la eficiencia como la transparencia en la gestión de las salas. La modalidad manual y presencial obliga a una dependencia total del personal administrativo, lo que ralentiza el flujo de trabajo y aumenta el riesgo de errores en el ingreso de datos. Por otro lado, el uso parcial de herramientas como Google Calendar resulta insuficiente para una administración ágil, ya que no ofrece la fiabilidad necesaria para gestionar las reservas de forma centralizada.
+
+En segundo lugar, se detectó una falta de control en la asignación de espacios, lo que permite que ciertos usuarios o grupos monopolicen las salas. Esta situación se ve reflejada en prácticas
+como el uso de múltiples RUTs pertenecientes a integrantes de un mismo grupo para realizar
+reservas consecutiva, lo que vulnera la disponibilidad para los demás estudiantes. Actualmente, el sistema carece de validaciones lógicas que regulen la frecuencia o el volumen de solicitudes por usuario, lo que impide garantizar un acceso equitativo a los recursos.
+
+Finalmente, la carencia de un sistema centralizado impide el monitoreo en tiempo real y restringe la visibilidad sobre la disponibilidad efectiva de los espacios. A esto se añade la inexistencia de un registro histórico, lo que imposibilita realizar análisis de uso o generar reportes que sustenten la toma de decisiones administrativa. Por lo tanto, El problema central recae en un modelo de gestión cuya estructura técnica es insuficiente para las demandas actuales, afectando la eficiencia operativa y el acceso equitativo a los recursos del departamento.
+
+\section{Propuesta de Solución}
+
+Se propone el desarrollo de una aplicación web orientada a administrar las reservas de salas del Departamento de Artes, Cultura y Comunicación de la Universidad del Bío-Bío. La propuesta busca automatizar la gestión de los espacios mediante una plataforma digital eficiente y accesible, orientada a la comunidad estudiantil y al área administrativa. Se plantea como una solución diseñada para reducir las dificultades de agendamiento y los conflictos de disponibilidad identificados en el panorama actual. En términos operativos, la plataforma permitirá visualizar en tiempo real las salas disponibles y gestionar las solicitudes de reserva de manera remota, eliminando la necesidad de trámites presenciales. Para garantizar la seguridad de las operaciones, el sistema integrará un módulo de autenticación propio que validará la identidad de los usuarios mediante su correo institucional. Este proceso incluirá una verificación de vigencia académica por parte del personal administrativo, la cual se realizará de manera única al momento del registro para habilitar el acceso permanente a la plataforma. Finalmente, la infraestructura de despliegue consistirá en los servidores de hosting administrados por la DDE.
+\newpage
+Con el fin de resolver el uso ineficiente de los espacios y abordar problemas como el acaparamiento de recintos, se implemantarán restricciones lógicas que limiten la frecuencia de reserva por usuario (RUT) de forma semanal, y la detección automática de "topes de horario" para evitar que se reserven 2 actividades en el mismo bloque. Para optimizar la carga del personal administrativo, se define un flujo de validación híbrido: las solicitudes que cumplen con los parámetros establecidos son aprobadas de forma inmediata por la plataforma, mientras que aquellas que presentan ciertas excepciones (eventos masivos o solicitudes fuera del horario habitual) quedan en un estado de revisión pendiente, que posteriormente puede ser aceptada por un encargado del Departamento.
+
+Además, ya que el personal administrativo utiliza sus propios calendarios, se desarrollará una integración que sincronice automáticamente las reservas aprobadas desde el sistema nuevo hacia las cuentas de Google Calendar corporativo. De esta forma, los funcionarios visualizarán las actividades de manera centralizada, evitando la información duplicada y el desgaste de registrar manualmente la información en dos plataformas distintas.
+
+La implementación de este sistema web responde a la necesidad de modernizar el sistema actual, que al ser manual presenta diversas dificultades de ordenamiento y tiempo. Con la plataforma en funcionamiento, se logrará transparentar la disponibilidad de salas para toda la comunidad universitaria. Además, el procesamiento digital permitirá que el Departamento cuente, con un historial de reservas y estadísticas detalladas, que pueden generar posteriormente informes para apoyar la toma de decisiones sobre la distribución y el uso eficiente de los espacios físicos a futuro. El proyecto finalizará con la implementación del sistema en un entorno de producción real, y no solo como un prototipo: al término del periodo, el servidor estará completamente configurado, la base de datos habrá sido migrada y el sistema pasará a ser el medio oficial para la gestión de salas del departamento, quedando disponible para su uso inmediato por parte de funcionarios y estudiantes.
+
+\section{Análisis de los Principales Trabajos Realizados o soluciones disponible en el área o tema de la propuesta}
+
+Se realizó una investigación en repositorios académicos e institucionales de universidades chilenas, con el propósito de identificar soluciones existentes relacionadas o similares con sistemas de reservas de salas, para analizar sus características, alcances y diferencias respecto al sistema propuesto en este proyecto.
+
+En este contexto, se identifican diversos trabajos desarrollados a nivel universitario. Un ejemplo es el sistema \textit{“Gym USM: sistema de gestión de reservas para gimnasio universitario”} desarrollado en la Universidad Técnica Federico Santa María \cite{marinan2024gym}, el cual corresponde a una plataforma orientada a la gestión de horarios y optimización del uso de espacios, permitiendo automatizar el proceso de reserva y mejorar la experiencia de los usuarios. Asimismo, existen propuestas enfocadas específicamente en la asignación de salas en entornos universitarios , como el sistema \textit{"Plataforma web para la gestión y asignación de salas bajo el contexto de la Universidad de Talca"} \cite{utalca_salas}, el cual plantea una plataforma web para la gestión de salas y solicitudes, permitiendo optimizar el proceso de asignación mediante mecanismos automatizados y reduciendo la dependencia de procesos manuales.
+
+Sin embargo, la mayoría de las soluciones revisadas se enfocan principalmente en la gestión básica de las reservas, sin considerar adecuadamente la \textbf{equidad} en el acceso a los recursos/salas. En particular, no incorporan mecanismos para limitar la frecuencia de uso por usuario ni para evitar prácticas indebidas como el acaparamiento de salas mediante múltiples identidades o RUTs. En este contexto, el sistema propuesto en la UBB se diferencia, ya que no sólo automatiza el proceso de reservas, sino también incorpora controles que permitan una distribución más justa de los espacios, tales como límites de reservas por usuario y validaciones automáticas. Además, considera la generación de reportes respecto al uso de las salas, facilitando una mejor gestión y toma de decisiones dentro del Departamento.
+
+\vspace{-0.2 cm}
+\section{Justificación de la Propuesta}
+\vspace{-0.1 cm}
+La implementación del software propuesto responde a la necesidad de modernizar el sistema actual de gestión de reservas, ya que al ser manual presenta dificultades en términos de equidad y tiempo. La justificación del proyecto abarca los siguientes ámbitos abordados en la teoría:
+
+En el ámbito \textbf{técnico}, la propuesta reemplaza las gestiones manuales por una plataforma web centralizada y automática, facilitando consultas instantáneas y validaciones en el momento. Además, el sistema está diseñado para ajustarse fácilmente en el tiempo según cambien las normas de uso o los requerimientos del Departamento.
+
+En el ámbito \textbf{operativo}, centralizar el proceso aligera el trabajo administrativo, ya que el sistema aprueba automáticamente las solicitudes que cumplen las reglas, dejando la revisión manual solo para casos puntuales. Por otro lado, la sincronización con Google Calendar institucional permite aprovechar una herramienta que el personal ya utiliza, evitando el doble registro de datos. Además, el uso de validaciones automáticas impide el mal uso del sistema, ayudando a que la asignación de las salas sea mucho más ordenada y justa para todos.
+
+Finalmente, en el ámbito \textbf{económico}, la propuesta utiliza tecnologías de código abierto para evitar gastos en licencias de software, aprovechando además los servidores institucionales que la DDE tiene a disposición. De esta manera, se elimina la necesidad de contratar servicios externos para la gestión de salas, ajustándose siempre a las condiciones operativas que defina la universidad.
+\vspace{-0.2 cm}
+\section{Objetivo General del Proyecto}
+
+Implementar un sistema web para centralizar y automatizar las reservas de salas en el Departamento de Artes, Cultura y Comunicación de la UBB. La plataforma permitirá gestionar solicitudes de forma remota y consultar disponibilidad al instante, integrando validaciones automáticas y sincronización con Google Calendar. Además de asegurar el acceso mediante correos de la universidad, el sistema registrará el historial de uso para generar reportes de gestión y será desplegado en la infraestructura de hosting de la DDE.
+
+\section{Objetivos Específicos del Proyecto}
+\begin{enumerate}[label=\textbf{(\alph*)}, leftmargin=2.4em]
+    \item \textbf{OE1.} Realizar un levantamiento de requerimientos del sistema mediante entrevistas con la encargada de salas y los actores involucrados, analizando el flujo actual de reservas desde la solicitud inicial hasta su confirmación. Este análisis permitirá identificar los puntos críticos en la operación y los problemas de equidad en el acceso a los espacios para proponer soluciones concretas.
+    \vspace{0.2 cm}
+    \item \textbf{OE2.} Desarrollar un análisis comparando sistemas de reservas institucionales y académicos, identificando limitaciones y funcionalidades clave que orienten el alcance y la implementación de la solución propuesta.
+  \vspace{0.2 cm}
+    \item \textbf{OE3.} Especificar los requisitos funcionales y no funcionales del sistema, detallando las funciones de reservas, la autenticación institucional y la integración con Google Calendar. Esto incluye definir las reglas de validación, los reportes de gestión, los estándares de seguridad y alojamiento en la infraestructura de la DDE, organizando las prioridades para una ejecución gradual del proyecto.
+    \vspace{0.2 cm}
+    \item \textbf{OE4.} Diseñar la arquitectura del sistema, el modelo de datos y las interfaces por roles, utilizando diagramas de procesos y prototipos funcionales validados directamente con los usuarios finales.
+    \vspace{0.2 cm}
+    \item \textbf{OE5.} Desarrollar el sistema web integrando los módulos de gestión de usuarios, salas y reservas junto con las reglas de validación. Esto incluye la sincronización con Google Calendar, el acceso mediante validación institucional y la implementación de la base de datos para asegurar la persistencia de la información.
+    \vspace{0.2 cm}
+    \item \textbf{OE6.} Verificar el desempeño del sistema una vez instalado en los servidores de la DDE, realizando pruebas de funcionamiento para asegurar que todo opere correctamente. Esto contempla documentar los pasos del despliegue, los resultados de las primeras interacciones con los usuarios y las instrucciones técnicas para que la plataforma se mantenga operativa en el tiempo.
+\end{enumerate}
+
+\section{Descripción de las actividades para lograr los objetivos Específicos del Proyecto}
+
+\begin{spacing}{1.2}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Actividades OE1.}
+    \begin{itemize}[leftmargin=1.5em]
+        \item Recopilar antecedentes y realizar entrevistas con la encargada y actores involucrados para entender el proceso actual.
+        \item Documentar el flujo de reservas para identificar fallas operativas, riesgos de error y equidad en los procesos.
+        \item Verificar el BPMN con el flujo de reservas actual para asegurar que lo represente correctamente.
+    \end{itemize}
+\newpage
+\vspace{0.1 cm}
+    \item \textbf{Actividades OE2.}
+    \begin{itemize}[leftmargin=1.5em]
+        \item Búsqueda de tesis y reportes en repositorios académicos sobre sistemas de reserva de espacios.
+        \item Identificar las funcionalidades principales, tales como autenticación, calendario, flujos de aprobación y generación de reportes.
+        \item Comparar soluciones existentes con las deficiencias detectadas (equidad, trazabilidad y validaciones).
+    \end{itemize}
+
+\vspace{0.3 cm}
+    \item \textbf{Actividades OE3.}
+    \begin{itemize}[leftmargin=1.5em]
+        \item Definir las necesidades técnicas y funcionales mediante consultas con usuarios y personal administrativo para el diseño de la nueva plataforma.
+        \item Redactar requerimientos funcionales y no funcionales.
+        \item Definir restricciones como la autenticación con el correo institucional, integración con Google Calendar y despliegue en DDE.
+    \end{itemize}
+\vspace{0.3 cm}
+    \item \textbf{Actividades OE4.}
+    \begin{itemize}[leftmargin=1.5em]
+        \item Definir la arquitectura del sistema por capas y diseñar el modelo entidad-relación para la base de datos.
+        \item Diseñar las interfaces de navegación con accesos diferentes según los roles de \textit{solicitante}, \textit{administrador} y \textit{excepciones}.
+        \item Validar prototipos con usuarios para refinar el diseño previo a la fase de desarrollo.
+    \end{itemize}
+\vspace{0.5 cm}
+    \item \textbf{Actividades OE5.}
+    \begin{itemize}[leftmargin=1.5em]
+        \item Configurar el entorno de desarrollo y repositorio, e implementar la gestión de datos y la estructura base de la API.
+        \item Desarrollar la lógica de negocio, la interfaz web y la integración con Google Calendar mediante autenticación institucional.
+        \item Ejecutar pruebas unitarias y de integración en el entorno de desarrollo previo al despliegue.
+    \end{itemize}
+\vspace{0.5 cm}
+    \item \textbf{Actividades OE6.}
+    \begin{itemize}[leftmargin=1.5em]
+        \item Realizar el despliegue y configuración técnica de la solución en la infraestructura de hosting de la DDE.
+        \item Ejecutar pruebas funcionales sobre flujos críticos (reservas y calendarios) para verificar el cumplimiento de los requerimientos establecidos.
+        \item Documentar manuales de usuario y registrar los ajustes realizados durante la puesta en marcha del sistema..
+    \end{itemize}
+\end{itemize}
+\end{spacing}
+
+\newpage
+\section{Composición del Informe (ESTO VA AL FINAL DEL INFORME)}
+
+\setlength{\parskip}{1em}
+El presente trabajo se encuentra dividido en nueve capítulos. A continuación, se describe brevemente el contenido de cada uno de ellos:
+
+
+En el \textbf{primer capítulo}, se realiza la introducción del proyecto, incluyendo la presentación de la institución, los procesos del ámbito del proyecto, la descripción de la problemática, la propuesta de solución, el análisis de trabajos previos, la justificación de la propuesta y la definición de los objetivos generales y específicos.
+
+
+En el \textbf{segundo capítulo}, denominado Proyecto, se exponen los objetivos del software, la metodología de desarrollo seleccionada, los estándares de documentación adoptados, las técnicas y notaciones utilizadas y, finalmente, las tecnologías que componen el stack del proyecto.
+
+
+En el \textbf{tercer capítulo}, titulado Especificación de Requerimientos, se establecen los límites del proyecto, las restricciones técnicas, los usuarios identificados, los requerimientos funcionales y no funcionales, así como las interfaces externas de entrada y salida del sistema.
+
+En el \textbf{cuarto capítulo}, dedicado a la Factibilidad del Proyecto, se analiza la viabilidad técnica, operativa y económica de la propuesta, incluyendo el flujo de caja proyectado y el cálculo del Valor Actual Neto (VAN), concluyendo con la evaluación integral de la factibilidad.
+
+En el \textbf{quinto capítulo}, correspondiente al Análisis de Casos de Uso, se modela la interacción de los usuarios con el sistema, presentándose los diagramas y descripciones detalladas de cada caso de uso identificado.
+
+En el \textbf{sexto capítulo}, denominado Diseño, se presenta la arquitectura del sistema, el diseño de la base de datos, el diseño de las interfaces de usuario y los aspectos relacionados con la organización modular del software.
+
+En el \textbf{séptimo capítulo}, titulado Desarrollo del Trabajo, se describe el proceso de implementación del sistema, abordando las iteraciones de desarrollo, las pruebas realizadas y los resultados obtenidos durante la construcción de la solución.
+
+En el \textbf{octavo capítulo}, dedicado a la Implantación y Puesta en Marcha, se documenta el despliegue del sistema en el entorno productivo de la Dirección de Desarrollo Estudiantil, así como la marcha blanca y los ajustes realizados durante el período inicial de uso real.
+
+En el \textbf{noveno capítulo}, se presentan las conclusiones del trabajo realizado, abordando el cumplimiento de los objetivos planteados, los aprendizajes obtenidos y las propuestas de trabajo futuro.

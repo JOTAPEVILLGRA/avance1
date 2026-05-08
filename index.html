@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proceso Actual de Reserva de Salas — BPMN</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f5; }
+    
+    .toolbar {
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 10;
+    }
+    .toolbar h1 { font-size: 16px; font-weight: 600; color: #333; margin-right: auto; }
+    .toolbar button {
+      padding: 6px 14px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 13px;
+      color: #333;
+      transition: all 0.15s;
+    }
+    .toolbar button:hover { background: #e8e8e8; border-color: #999; }
+    .toolbar button.primary { background: #52b415; color: #fff; border-color: #52b415; }
+    .toolbar button.primary:hover { background: #429e0f; }
+    .toolbar .separator { width: 1px; height: 24px; background: #ddd; margin: 0 5px; }
+    .toolbar .zoom-label { font-size: 12px; color: #666; min-width: 45px; text-align: center; }
+
+    #canvas {
+      height: calc(100vh - 51px);
+      width: 100%;
+    }
+    #canvas .bjs-powered-by { display: none; }
+
+    #loading {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      color: #999; font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <h1>Proceso Actual de Reserva de Salas — Departamento de Artes, Cultura y Comunicación UBB</h1>
+    <span class="zoom-label" id="zoomLabel">100%</span>
+    <button id="btnZoomOut" title="Alejar">−</button>
+    <button id="btnZoomIn" title="Acercar">+</button>
+    <span class="separator"></span>
+    <button id="btnFit" title="Ajustar a ventana">Ajustar</button>
+    <button id="btnReset" title="Zoom 100%">1:1</button>
+    <span class="separator"></span>
+    <button id="btnSVG" title="Exportar como SVG">📥 SVG</button>
+    <button class="primary" id="btnPNG" title="Exportar como imagen PNG para incluir en el informe LaTeX">📥 PNG</button>
+    <span class="separator"></span>
+    <button id="btnSave" title="Descargar BPMN XML con los cambios">💾 Guardar XML</button>
+  </div>
+  <div id="canvas">
+    <div id="loading">Cargando diagrama BPMN...</div>
+  </div>
+
+  <script type="module">
+    import BpmnModeler from 'bpmn-js/lib/Modeler';
+    import 'bpmn-js/dist/assets/diagram-js.css';
+    import 'bpmn-js/dist/assets/bpmn-js.css';
+    import 'bpmn-js/dist/assets/bpmn-font/css/bpmn-embedded.css';
+    import bpmnXML from './figures/proceso-actual.bpmn?raw';
+
+    const modeler = new BpmnModeler({ container: '#canvas' });
+
+    modeler.importXML(bpmnXML)
+      .then(({ warnings }) => {
+        if (warnings.length) console.warn('Avisos BPMN:', warnings);
+        const canvas = modeler.get('canvas');
+        canvas.zoom('fit-viewport', 'auto');
+        document.getElementById('loading').style.display = 'none';
+
+        modeler.on('canvas.viewbox.changed', (e) => {
+          document.getElementById('zoomLabel').textContent = Math.round(e.viewbox.scale * 100) + '%';
+        });
+      })
+      .catch((err) => {
+        document.getElementById('loading').innerHTML =
+          '<p style="color:#c00">Error: ' + err.message + '</p>';
+        console.error(err);
+      });
+
+    // Zoom controls
+    document.getElementById('btnZoomIn').onclick = () => modeler.get('zoomScroll').stepZoom(1);
+    document.getElementById('btnZoomOut').onclick = () => modeler.get('zoomScroll').stepZoom(-1);
+    document.getElementById('btnFit').onclick = () => modeler.get('canvas').zoom('fit-viewport');
+    document.getElementById('btnReset').onclick = () => modeler.get('canvas').zoom(1);
+
+    // Export
+    function getSVGElement() {
+      return document.querySelector('#canvas svg');
+    }
+
+    function getSVGString() {
+      const svgEl = getSVGElement();
+      if (!svgEl) return null;
+      const clone = svgEl.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+      return new XMLSerializer().serializeToString(clone);
+    }
+
+    function downloadBlob(blob, filename) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    document.getElementById('btnSVG').onclick = () => {
+      const svg = getSVGString();
+      if (!svg) return alert('Diagrama no disponible aún.');
+      downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), 'proceso-actual-reservas.svg');
+    };
+
+    document.getElementById('btnPNG').onclick = () => {
+      const svg = getSVGString();
+      if (!svg) return alert('Diagrama no disponible aún.');
+
+      const svgEl = getSVGElement();
+      const bounds = svgEl.getBoundingClientRect();
+      const scale = 2;
+      const w = bounds.width * scale;
+      const h = bounds.height * scale;
+
+      const cvs = document.createElement('canvas');
+      cvs.width = w;
+      cvs.height = h;
+      const ctx = cvs.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      const img = new Image();
+      const blobSvg = new Blob([svg], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blobSvg);
+      img.onload = () => {
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        cvs.toBlob((blob) => {
+          downloadBlob(blob, 'proceso-actual-bpmn.png');
+        }, 'image/png', 1);
+      };
+      img.src = url;
+    };
+
+    document.getElementById('btnSave').onclick = async () => {
+      try {
+        const { xml } = await modeler.saveXML({ format: true });
+        downloadBlob(new Blob([xml], { type: 'application/xml' }), 'proceso-actual.bpmn');
+      } catch (err) {
+        alert('Error al guardar: ' + err.message);
+      }
+    };
+  </script>
+</body>
+</html>

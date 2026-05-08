@@ -1,0 +1,430 @@
+\documentclass[spanish]{article}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\selectlanguage{spanish}
+\usepackage{babel}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[margin=2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{tabularx}
+
+
+% Para eliminar el título "references" de la bibliografía
+\usepackage{etoolbox}
+\patchcmd{\thebibliography}{\section*{\refname}}{}{}{}
+\begin{document}
+
+\title{
+    \includegraphics[height=2cm]{figures/UBB.png}\\
+    UNIVERSIDAD DEL BÍO-BÍO \\
+    FACULTAD DE CIENCIAS EMPRESARIALES\\
+    Escuelas de: Ingeniería Civil Informática \\
+    Ingeniería En Ejecución En Computación E Informática\\
+    \textbf{Propuesta de Proyecto de Titulación} }
+\maketitle
+\section{Identificación del/los estudiante(s)}
+
+% --- Comentarios profe previo entrega 1 final ---
+% Detalles referencias corregidos ---
+% NO dare mas detalles de contenido de la propuesta porque tu profesor guia debe revisar que este de acuerdo a lo que acordaron.
+% No olvidar que debes hacer el calendario anual y dividirlo por anteproyecto y proyecto de titulo
+
+
+\subsection{Estudiante 1 }
+\begin{itemize}
+    \item NOMBRE: Carlos Manuel Jesús Cádiz Zapata
+    \item DIRECCIÓN: Lago Riñihue 155, Concepción
+    \item TELÉFONO: +56975771214
+    \item E-MAIL: carlos.cadiz2201@alumnos.ubiobio.cl
+    \item CARRERA: Ingeniería Civil en Informática
+    \item DEPTO.: Sistemas de Información 
+\end{itemize}
+\subsection{Estudiante 2 }
+\begin{itemize}
+    \item NOMBRE: Juan Pablo Villagra Muñoz
+    \item DIRECCIÓN: Calle nueve 2152, Concepción
+    \item TELÉFONO: +56934692710
+    \item E-MAIL: juan.villagra2201@alumnos.ubiobio.cl
+    \item CARRERA: Ingeniería Civil en Informática
+    \item DEPTO.: Sistemas de Información 
+\end{itemize}
+
+
+\section{Identificación de Guía(s), asesores y supervisión}
+\subsection{Profesor Guía}
+\begin{itemize}
+    \item NOMBRE : Luis Cabrera Crot
+    \item E-MAIL : lcabrera@ubiobio.cl    ~~~~~~~~~~~~~~~~~~~~~     
+\end{itemize}
+
+
+\subsection{Personas, instituciones o empresas en que se solicitará apoyo y/o asesoría}
+
+\begin{itemize}
+    \item NOMBRE : Departamento de Arte, Cultura y Comunicación de la Dirección de Desarrollo Estudiantil (DDE) de la Universidad del Bío-Bío (UBB)
+    \item E-MAIL : arteycultura@ubiobio.cl
+    \item Rubro  : Educación y Gestión Cultural.
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~    
+
+\end{itemize}
+\section {Proyecto de título}
+
+\subsection{Título que identificará la actividad de Titulación}
+
+"Sistema Integral de Gestión y Optimización de Espacios Físicos para el Departamento de Artes, Cultura y Comunicación UBB"
+
+\subsection{Modalidad de la propuesta}
+\begin{center}
+    \begin{tabular}{|c|l|}
+    \hline X
+    & Desarrollo de Software \\
+    \hline
+    &  Investigación con desarrollo de Software\\
+    \hline
+\end{tabular}
+\end{center}
+
+\subsection{Presentación del área y su problemática}
+
+En la presente sección se describe el contexto organizacional en el cual se desarrolla el proyecto, abordando tanto la institución como el área específica de estudio. Asimismo, se presentan los procesos actuales relacionados con la gestión de reservas de salas y, finalmente, se identifica y analiza la problemática que motiva el desarrollo del sistema propuesto.
+
+\subsubsection{Presentación de la empresa}\label{empresa}
+
+La institución principal del presente proyecto es la Universidad del Bío-Bío, entidad de educación superior estatal y pública orientada a la formación académica, la investigación y la vinculación con el medio. La universidad cuenta con sedes en las regiones del Biobío y Ñuble, y tiene como misión la creación y transmisión del conocimiento, promoviendo valores como la responsabilidad social, la equidad y la excelencia académica.
+\vspace{0.1cm}
+
+El proyecto se desarrolla específicamente en la Dirección de Desarrollo Estudiantil (DDE), dentro del Departamento de Artes, Cultura y Comunicación, área encargada de fomentar el desarrollo integral de los estudiantes mediante actividades artísticas, culturales y formativas. Este departamento administra diversas salas especializadas, como salas de ensayo, grabación, expresión corporal y multitareas, las cuales son utilizadas tanto en actividades académicas como extracurriculares, por lo que su correcta gestión resulta fundamental para asegurar su disponibilidad y un uso equitativo por parte de la comunidad universitaria.
+
+\subsubsection{Presentación de los procesos del ámbito del proyecto}\label{procesos}
+
+Actualmente, el proceso de reserva de salas en el Departamento de Artes, Cultura y Comunicación se realiza de manera manual y presencial, apoyado parcialmente por el uso de Google Calendar. A continuación, se describen los pasos principales del proceso actual:
+\begin{enumerate}
+
+\item Solicitud de reserva:
+El usuario (estudiante, docente o grupo) debe acudir presencialmente a la oficina de la encargada de salas para solicitar una reserva.
+
+\item Registro de la solicitud:
+La encargada registra la reserva de forma manual y posteriormente la ingresa en Google Calendar como apoyo para la organización de los horarios.
+
+\item Verificación de disponibilidad:
+La disponibilidad de las salas es revisada manualmente por la encargada, quien consulta el calendario para determinar si el horario solicitado está disponible.
+
+\item Confirmación de la reserva:
+Si existe disponibilidad, la reserva es confirmada y registrada; en caso contrario, se solicita al usuario modificar su solicitud.
+
+\item Modificación o cancelación:
+Cualquier cambio en la reserva debe realizarse nuevamente de forma presencial, generando dependencia del personal administrativo.
+
+\item Uso de la sala:
+Una vez asignada la sala, no existe un mecanismo automatizado de control o seguimiento del uso efectivo del espacio.
+
+\item Registro histórico:
+No existe un sistema centralizado que permita almacenar y analizar de forma estructurada el historial de reservas, lo que limita la generación de reportes y la toma de decisiones.
+
+\end{enumerate}
+Este proceso involucra principalmente a los usuarios (estudiantes y docentes) y a la encargada administrativa del área (secretaria), siendo altamente dependiente de la intervención humana.
+
+\subsubsection{Descripción del problema}\label{problema}
+A partir del análisis de los procesos actuales, se identifican diversas deficiencias que afectan el proceso y equidad en la gestión de las salas. En primer lugar, el proceso manual y presencial genera \textbf{ineficiencias operativas}, ya que depende completamente de la disponibilidad del personal administrativo, consume tiempo y es propenso a errores en el registro de la información. Además, la gestión apoyada parcialmente en herramientas como calendarios no permite una administración ágil ni confiable de las reservas.
+\vspace{0.1cm}
+
+Por otra parte, existe una \textbf{falta de control} en la asignación de las salas, lo que permite que ciertos usuarios o grupos concentren los espacios. Esto se evidencia en prácticas como el uso de múltiples RUT de integrantes del mismo grupo para realizar reservas consecutivas, lo que impide una distribución equitativa de los recursos. Asimismo, no existen validaciones que regulen la frecuencia o cantidad de reservas por usuario, lo que agrava aún más la desigualdad en el acceso.
+\vspace{0.1cm}
+
+Finalmente, la ausencia de un sistema centralizado dificulta el monitoreo en tiempo real y limita la visibilidad de la disponibilidad de las salas. A esto se suma la falta de un historial de registros, lo que impide realizar análisis de uso y apoyar la toma de decisiones. En consecuencia, la problemática principal se relaciona con la forma en que actualmente se gestionan las reservas, la cual presenta dificultades tanto en su funcionamiento como en la equidad de acceso.
+
+\subsection{Análisis de los principales trabajos realizados en el área o tema de la propuesta}\label{arte}
+
+Se realizó una investigación en repositorios académicos, buscadores científicos y repositorios institucionales de universidades chilenas, con el propósito de identificar soluciones existentes relacionadas con sistemas de reservas de salas y analizar sus características, alcances y diferencias respecto al sistema propuesto en este proyecto.
+\vspace{0.1cm}
+
+En este contexto, se identifican diversos trabajos desarrollados a nivel universitario. Un ejemplo es el desarrollo de \textbf{sistemas de reservas en la Universidad Técnica Federico Santa María}, como plataformas orientadas a la gestión de horarios y optimización del uso de espacios, las cuales permiten automatizar el proceso de reserva y mejorar la experiencia de los usuarios. Asimismo, distintas universidades chilenas han implementado soluciones tecnológicas orientadas a la gestión de espacios académicos, enfocadas en la automatización de procesos y la centralización de la información. Estos sistemas buscan mejorar la eficiencia operativa y facilitar la administración de recursos dentro de las instituciones.
+\vspace{0.1cm}
+
+No obstante, la mayoría de soluciones se enfocan principalmente en la gestión básica de las reservas, sin considerar adecuadamente la \textbf{equidad en el acceso a los recursos}, ya que no incluyen mecanismos claros para limitar la frecuencia de uso por usuario ni para evitar prácticas indebidas como el acaparamiento de salas mediante múltiples identidades. En este contexto, el sistema propuesto en este proyecto\textbf{ se diferencia al no solo automatizar el proceso de reservas, sino también incorporar controles que permitan una distribución más justa} de los espacios, como límites de reservas por usuario, validaciones automáticas según reglas definidas y detección de comportamientos irregulares; además, contempla la \textbf{generación de reportes y el análisis del uso de las salas}, facilitando una mejor gestión y toma de decisiones dentro del Departamento de Artes, Cultura y Comunicación de la Universidad del Bío-Bío.
+
+\newpage
+\subsection{Propuesta}
+
+El presente proyecto propone el desarrollo de una aplicación web enfocada en administrar las reservas de salas del Departamento de Artes, Cultura y Comunicación de la Universidad del Bío-Bío. El objetivo es automatizar la gestión de los espacios mediante una plataforma digital más eficiente y accesible. Con esto, se busca proporcionarle a la comunidad estudiantil y al área administrativa una solución técnica que solucione los problemas de agendamiento y disponibilidad que se experimenta actualmente.
+\vspace{0.1cm}
+
+En términos operativos, la plataforma permitirá a los usuarios visualizar en tiempo real la disponibilidad de las salas y gestionar solicitudes de reserva de manera remota, eliminando la necesidad de trámites presenciales. Todo el proceso de gestión se centralizará en una plataforma web. Para garantizar la seguridad de las operaciones, el sistema integrará un módulo de autenticación basado en las credenciales institucionales de la Universidad del Bío-Bío, asegurando que el acceso esté restringido exclusivamente a los miembros de la comunidad universitaria.
+En cuanto a la continuidad operativa del proyecto, la infraestructura de despliegue consistirá en los servidores de hosting administrados por la Dirección de Desarrollo Estudiantil (DDE).
+\vspace{0.1 cm}
+
+Uno de los objetivos principales del sistema es resolver el uso ineficiente de los espacios, abordando problemas recurrentes como el acaparamiento de recintos. Para ello, se han implementado restricciones lógicas que limitan la frecuencia de reserva por usuario (RUT) de forma semanal y resuelven automáticamente las colisiones horarias mediante validaciónes.
+
+Con el fin de optimizar la carga de trabajo del personal administrativo, se definió un flujo de validación híbrido. Las solicitudes que cumplen con los parámetros correctos son aprobadas de forma inmediata por la plataforma y aquellas solicitudes que presenten características excepcionales, como eventos masivos o solicitudes fuera del horario habitual quedarán en un estado de revisión pendiente, que posteriormente pueden ser aceptadas por un encargado del Departamento.
+
+Con la implementación de la plataforma, el sistema se convertirá en el canal oficial y exclusivo para la gestión de salas, reemplazando el uso de planillas físicas y la dependencia manual de Google Calendar para la toma de horas. Dado que el personal administrativo ya utiliza sus propios calendarios, se desarrollará una integración que sincronice automáticamente las reservas aprobadas desde el sistema hacia sus cuentas de Google Calendar corporativo. El objetivo es que los funcionarios visualicen las actividades de forma centralizada, evitando la gran cantidad de datos y el desgaste de registrar la información manualmente en dos plataformas distintas.
+\vspace{0.1 cm}
+
+El proyecto finalizará con la implementación del sistema en un entorno de producción real, y no solo como un prototipo. Esto significa que, al término del periodo, el servidor estará completamente configurado, la base de datos habrá sido migrada y el sistema pasará a ser el único medio oficial para la gestión de salas del departamento, quedando disponible para su uso inmediato por parte de funcionarios y estudiantes.
+\vspace{0.1 cm}
+
+La implementación de este software responde a la necesidad de modernizar el sistema actual, que al ser manual presenta dificultades de escalabilidad y falta de equidad, especialmente durante el cierre de semestres. Con la plataforma en funcionamiento, se logrará transparentar la disponibilidad de salas para toda la comunidad universitaria. Además, el procesamiento digital permitirá que el Departamento cuente, por primera vez, con un historial de reservas y estadísticas detalladas. Esta información facilitará la generación de informes precisos para apoyar la toma de decisiones sobre la distribución y el uso eficiente de los espacios físicos a futuro.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Objetivos}
+En esta sección se definen los objetivos del proyecto, los cuales orientan el desarrollo de la propuesta y permiten establecer las metas a alcanzar tanto a nivel general como específico.
+
+\subsubsection{Objetivo general}
+
+Desarrollar un sistema de información web para la gestión de reservas de salas del Departamento de Artes, Cultura y Comunicación de la Universidad del Bío-Bío, que permita optimizar el proceso de asignación de espacios, mejorar la eficiencia operativa y garantizar una distribución equitativa de los recursos mediante la automatización y control de las solicitudes.
+
+\subsubsection{Objetivos específicos}
+\begin{enumerate}
+\item Analizar el proceso actual de gestión de reservas de salas, identificando sus principales deficiencias y oportunidades de mejora.
+
+\item Investigar soluciones existentes relacionadas con sistemas de reservas, evaluando sus características y limitaciones en relación con el problema identificado.
+
+\item Definir los requerimientos funcionales y no funcionales del sistema, considerando las necesidades del Departamento de Artes, Cultura y Comunicación.
+
+\item Diseñar la solución propuesta, incluyendo la estructura del sistema, modelo de datos e interfaces de usuario.
+
+\item Desarrollar el sistema de reservas de salas, incorporando funcionalidades de validación automática, control de uso y gestión de solicitudes.
+
+\item Implementar mecanismos de control que permitan regular el acceso a las salas, tales como limitación de reservas por usuario y detección de posibles usos indebidos.
+
+\item Implementar y evaluar el funcionamiento del sistema en el entorno de producción institucional, garantizando su correcta puesta en marcha y continuidad operativa en los servidores de la DDE.
+\end{enumerate}
+
+
+
+
+
+
+
+\subsection{Descripción de las actividades para lograr los objetivos específicos}
+
+A continuación, se describen las principales actividades a realizar para el cumplimiento de los objetivos específicos del proyecto:
+
+\subsubsection*{Objetivo 1: Analizar el proceso actual de gestión de reservas de salas}
+\begin{enumerate}
+    \item Levantamiento de información del proceso actual de reservas
+    \item Identificación de actores involucrados en el proceso
+    \item Observación del flujo de solicitudes y asignación de salas
+    \item Detección de problemas y limitaciones del sistema actual
+\end{enumerate}
+
+\subsubsection*{Objetivo 2: Investigar soluciones existentes relacionadas con sistemas de reservas}
+\begin{enumerate}
+    \item Revisión de sistemas de reservas utilizados en otras instituciones
+    \item Búsqueda de tesis y trabajos relacionados en repositorios académicos
+    \item Identificación de funcionalidades comunes en sistemas similares
+    \item Comparación de soluciones existentes
+\end{enumerate}
+
+\subsubsection*{Objetivo 3: Definir los requerimientos del sistema}
+\begin{enumerate}
+    \item Recopilación de necesidades de los usuarios
+    \item Identificación de requerimientos funcionales
+    \item Identificación de requerimientos no funcionales
+    \item Priorización de requerimientos
+\end{enumerate}
+
+\subsubsection*{Objetivo 4: Diseñar la solución propuesta}
+\begin{enumerate}
+    \item Definición de la estructura general del sistema
+    \item Diseño del modelo de datos
+    \item Elaboración de prototipos de interfaz de usuario
+    \item Validación de diseño con usuarios
+\end{enumerate}
+
+\subsubsection*{Objetivo 5: Desarrollar el sistema de reservas}
+\begin{enumerate}
+    \item Implementación de funcionalidades principales del sistema
+    \item Desarrollo de módulos de gestión de usuarios, salas y reservas
+    \item Integración de reglas de negocio
+    \item Configuración del sistema en entorno de desarrollo
+\end{enumerate}
+
+\subsubsection*{Objetivo 6: Implementar mecanismos de control del sistema}
+\begin{enumerate}
+    \item Definición de reglas de uso de las salas
+    \item Configuración de límites de reservas por usuario
+    \item Implementación de validaciones automáticas
+    \item Incorporación de mecanismos de detección de uso indebido
+\end{enumerate}
+
+\subsubsection*{Objetivo 7: Evaluar el funcionamiento del sistema}
+\begin{enumerate}
+    \item Diseño de casos de prueba
+    \item Ejecución de pruebas funcionales
+    \item Verificación del cumplimiento de requerimientos
+    \item Análisis de resultados obtenidos
+\end{enumerate}
+
+\subsection {Descripción de los aspectos fundamentales de la metodología a utilizar en el desarrollo de software o en investigación}
+
+\vspace{0.2 cm}
+La siguiente tabla caracteriza el proyecto a desarrollar, en distintos aspectos:
+\vspace{0.2 cm}
+
+\begin{tabularx}{\textwidth}{|p{5cm}|c|X|}
+\hline
+Item & Nivel & Descripción \\
+\hline
+
+Experiencia en el problema & Media & Se cuenta con experiencia en sistemas de reservas a nivel académico, incluyendo validaciones y gestión de usuarios. Además, se realizó levantamiento de información directamente con el área involucrada. \\
+\hline
+
+Tamaño del problema & Pequeño & El problema se acota a la gestión de reservas de salas dentro de un área específica, considerando un conjunto limitado de procesos y usuarios, lo que permite abordarlo de manera directa. \\
+\hline
+
+Complejidad del problema & Media & Requiere comprender procesos de reserva, validaciones y toma de decisiones, siendo manejable pero demandando análisis y diseño adecuado. \\
+\hline
+
+Tamaño del software & Media & El sistema considera funcionalidades como gestión de usuarios, salas, reservas y visualización de estados. \\
+\hline
+
+Complejidad del software & Baja & El sistema presenta una complejidad baja, ya que se basa en funcionalidades estándar de gestión de información, como registro, consulta y validación de información utilizando tecnologías conocidas y sin requerir el uso de herramientas avanzadas. \\
+\hline
+
+Experiencia en el software & Media & Se posee experiencia en desarrollo de aplicaciones web y uso de tecnologías similares a las requeridas en el proyecto. \\
+\hline
+
+Modularidad & Media & El sistema puede estructurarse en módulos como usuarios, reservas y salas; sin embargo, estos se encuentran interrelacionados, compartiendo información y lógica, lo que genera un nivel de acoplamiento moderado. \\
+\hline
+
+\end{tabularx}
+\vspace{0.3 cm}
+\newpage
+Considerando los factores analizados, se concluye que el proyecto presenta un tamaño reducido y una complejidad moderada, con una estructura modular que permite su desarrollo por partes. Por lo tanto, se ha seleccionado una \textbf{metodología de desarrollo iterativa}, ya que facilita la implementación progresiva del sistema, permitiendo incorporar mejoras continuas y validar cada etapa con los usuarios involucrados, asegurando así una solución adecuada a las necesidades del área.
+\vspace{0.2 cm}
+\subsection{Plan de trabajo a desarrollar}
+\vspace{0.2 cm}
+El presente apartado describe el plan de trabajo del proyecto, organizando las actividades del anteproyecto y del proyecto de título. Esta planificación permite estructurar el desarrollo de la solución de manera ordenada, asegurando el cumplimiento de los objetivos establecidos.
+\vspace{0.5 cm}
+
+\textbf{Primer semestre (Anteproyecto)}
+
+\begin{itemize}
+    \item Levantamiento del contexto organizacional del Departamento de Artes, Cultura y Comunicación.
+    \item Entrevistas con usuarios y personal administrativo involucrado en el proceso de reservas.
+    \item Recopilación de antecedentes del sistema actual de gestión de salas.
+    \item Documentación del proceso actual y detección de problemáticas existentes.
+    \item Análisis de brechas, riesgos y oportunidades de mejora.
+    \item Revisión bibliográfica y análisis de soluciones similares.
+    \item Modelamiento preliminar de procesos y flujo de reservas.
+    \item Definición preliminar de requerimientos del sistema.
+    \item Definición de lineamientos generales de la solución propuesta.
+    \item Redacción del informe de anteproyecto.
+\end{itemize}
+\vspace{0.5 cm}
+
+\textbf{Segundo semestre (Proyecto de Título)}
+
+\begin{itemize}
+    \item Refinamiento y validación de requerimientos del sistema.
+    \item Diseño detallado de la solución (modelo de datos e interfaces).
+    \item Desarrollo del sistema de reservas de salas.
+    \item Implementación de módulos (usuarios, salas, reservas y administración).
+    \item Implementación de reglas de negocio y validaciones automáticas.
+    \item Configuración del sistema en un entorno de pruebas funcional.
+    \item Despliegue y configuración del entorno productivo en el servicio de hosting de la DDE.
+    \item Desarrollo de interfaces web para el seguimiento y visualización del estado de solicitudes.
+    \item Aplicación del enfoque de validación híbrida (automática y administrativa).
+    \item Realización de pruebas funcionales del sistema.
+    \item Supervisión de marcha blanca y correcciones en entorno de producción durante el uso inicial real
+    \item Evaluación del funcionamiento del sistema y ajustes necesarios.
+    \item Documentación técnica y de usuario.
+    \item Redacción del informe final de proyecto de título.
+\end{itemize}
+
+\newpage
+\subsection{Programación temporal}
+\vspace{1 cm}
+\renewcommand{\arraystretch}{3}
+\begin{tabular}{|l|l|p{6cm}|l|l|l|}
+\hline
+Etapa & Act. & Descripción & Inicio & Término & Duración \\
+\hline
+
+Anteproyecto & Act. 1 & Levantamiento del contexto organizacional & 01-04-2026 & 15-04-2026 & 15 días \\
+\hline
+Anteproyecto & Act. 2 & Entrevistas y recopilación de antecedentes & 16-04-2026 & 30-04-2026 & 15 días \\
+\hline
+Anteproyecto & Act. 3 & Análisis del proceso actual & 01-05-2026 & 15-05-2026 & 15 días \\
+\hline
+Anteproyecto & Act. 4 & Investigación de soluciones existentes & 16-05-2026 & 31-05-2026 & 16 días \\
+\hline
+Anteproyecto & Act. 5 & Modelamiento y definición de requerimientos & 01-06-2026 & 20-06-2026 & 20 días \\
+\hline
+Anteproyecto & Act. 6 & Redacción del informe de anteproyecto & 21-06-2026 & 15-07-2026 & 25 días \\
+\hline
+
+Proyecto de Título & Act. 7 & Diseño del sistema & 16-07-2026 & 05-08-2026 & 21 días \\
+\hline
+Proyecto de Título & Act. 8 & Desarrollo inicial del sistema & 06-08-2026 & 10-09-2026 & 36 días \\
+\hline
+Proyecto de Título & Act. 9 & Desarrollo de funcionalidades avanzadas y reglas de negocio & 11-09-2026 & 15-10-2026 & 35 días \\
+\hline
+Proyecto de Título & Act. 10 & Puesta en marcha, marcha blanca y ajustes en producción & 16-10-2026 & 10-11-2026 & 26 días \\
+\hline
+Proyecto de Título & Act. 11 & Documentación técnica y de usuario & 11-11-2026 & 25-11-2026 & 15 días \\
+\hline
+Proyecto de Título & Act. 12 & Informe final y preparación de defensa & 26-11-2026 & 10-12-2026 & 15 días \\
+\hline
+
+\end{tabular}
+\newpage
+
+\begin{center}
+    \textbf{LA PRESENTE SOLICITUD DE INSCRIPCIÓN DE LA ACTIVIDAD DE TITULACIÓN SIGNIFICA UN COMPROMISO DE CUMPLIR LO ESTIPULADO EN ELLA.}
+\end{center}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%1 alumno 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 2 alumno 
+
+\begin{center}
+    \begin{tabular}{ccc}
+        \includegraphics[height=4.5cm]{firmas/Firma.jpg} & & \includegraphics[height=3.5cm]{firmas/Firma2.jpeg} \\
+     & ~~~~~~~~~~~~~~~~~~~~~~~~~~~  &  \\
+
+    Firma   &  & Firma  \\
+
+    Juan Pablo Villagra Muñoz &  & Carlos Manuel Jesús Cádiz Zapata \\
+\end{tabular}
+\end{center}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{0.1 cm}
+\subsection*{FECHA PRESENTACIÓN SOLICITUD: 1 de Abril de 2026}
+
+\subsection*{RESOLUCIÓN DIRECTOR DE PROGRAMA/JEFE DE CARRERA}
+
+\begin{itemize}
+    \item \textbf{APROBADO~~}: 
+    \item \textbf{REPROBADO}: 
+\end{itemize}
+\vspace{0.1 cm}
+\subsection*{FECHA RESOLUCIÓN:}
+
+
+
+\begin{center}
+    \begin{tabular}{c}
+        \\
+        \\
+                \\
+        \\
+        Firma \\
+        
+        \textbf{DIRECTOR DE PROGRAMA/JEFE DE CARRERA} \\
+    \end{tabular}
+\end{center}
+
+\newpage
+\appendix
+
+ 
+
+\end{document}
+
+

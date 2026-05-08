@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_proceso_actual"
+  targetNamespace="http://bpmn.io/schema/bpmn">
+
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Pool_principal" name="Proceso Actual de Reserva de Salas" processRef="Process_1" />
+  </bpmn:collaboration>
+
+  <bpmn:process id="Process_1" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_Solicitante" name="Solicitante (Estudiante / Docente)">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Acudir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Solicitar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Cambio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SolicitarCambio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Uso</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Encargada" name="Encargada de Salas">
+        <bpmn:flowNodeRef>Task_Registrar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Calendar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Verificar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Disponible</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Excepcional</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Confirmar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SinCupo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_NotificarConf</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ProcesarCambio</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Encargado" name="Encargado del Departamento">
+        <bpmn:flowNodeRef>Task_RevisarExcepcion</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Autoriza</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <bpmn:startEvent id="StartEvent_1" name="Necesidad de&#10;reserva">
+      <bpmn:outgoing>Flow_01</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:task id="Task_Acudir" name="Acudir presencialmente&#10;a la oficina">
+      <bpmn:incoming>Flow_01</bpmn:incoming>
+      <bpmn:incoming>Flow_09</bpmn:incoming>
+      <bpmn:outgoing>Flow_02</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:task id="Task_Solicitar" name="Solicitar reserva&#10;(fecha, sala, horario)">
+      <bpmn:incoming>Flow_02</bpmn:incoming>
+      <bpmn:outgoing>Flow_03</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:exclusiveGateway id="Gateway_Cambio" name="¿Requiere&#10;cambio?">
+      <bpmn:incoming>Flow_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_17</bpmn:outgoing>
+      <bpmn:outgoing>Flow_18</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:task id="Task_SolicitarCambio" name="Solicitar modificación&#10;o cancelación">
+      <bpmn:incoming>Flow_17</bpmn:incoming>
+      <bpmn:outgoing>Flow_19</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:endEvent id="EndEvent_Uso" name="Uso de la sala">
+      <bpmn:incoming>Flow_18</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:task id="Task_Registrar" name="Registrar solicitud&#10;manualmente">
+      <bpmn:incoming>Flow_03</bpmn:incoming>
+      <bpmn:incoming>Flow_20</bpmn:incoming>
+      <bpmn:outgoing>Flow_04</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:task id="Task_Calendar" name="Ingresar en&#10;Google Calendar">
+      <bpmn:incoming>Flow_04</bpmn:incoming>
+      <bpmn:outgoing>Flow_05</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:task id="Task_Verificar" name="Verificar disponibilidad&#10;en calendario">
+      <bpmn:incoming>Flow_05</bpmn:incoming>
+      <bpmn:outgoing>Flow_06</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:exclusiveGateway id="Gateway_Disponible" name="¿Hay&#10;disponibilidad?">
+      <bpmn:incoming>Flow_06</bpmn:incoming>
+      <bpmn:outgoing>Flow_07</bpmn:outgoing>
+      <bpmn:outgoing>Flow_08</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:exclusiveGateway id="Gateway_Excepcional" name="¿Solicitud&#10;excepcional?">
+      <bpmn:incoming>Flow_07</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:task id="Task_Confirmar" name="Confirmar y&#10;registrar reserva">
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+      <bpmn:incoming>Flow_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_15</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:task id="Task_SinCupo" name="Informar al solicitante&#10;que no hay cupo">
+      <bpmn:incoming>Flow_08</bpmn:incoming>
+      <bpmn:incoming>Flow_14</bpmn:incoming>
+      <bpmn:outgoing>Flow_09</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:task id="Task_NotificarConf" name="Notificar confirmación&#10;al solicitante">
+      <bpmn:incoming>Flow_15</bpmn:incoming>
+      <bpmn:outgoing>Flow_16</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:task id="Task_ProcesarCambio" name="Procesar modificación&#10;o cancelación">
+      <bpmn:incoming>Flow_19</bpmn:incoming>
+      <bpmn:outgoing>Flow_20</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:task id="Task_RevisarExcepcion" name="Revisar solicitud&#10;excepcional">
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_12</bpmn:outgoing>
+    </bpmn:task>
+
+    <bpmn:exclusiveGateway id="Gateway_Autoriza" name="¿Autoriza?">
+      <bpmn:incoming>Flow_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_13</bpmn:outgoing>
+      <bpmn:outgoing>Flow_14</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:sequenceFlow id="Flow_01" sourceRef="StartEvent_1" targetRef="Task_Acudir" />
+    <bpmn:sequenceFlow id="Flow_02" sourceRef="Task_Acudir" targetRef="Task_Solicitar" />
+    <bpmn:sequenceFlow id="Flow_03" sourceRef="Task_Solicitar" targetRef="Task_Registrar" />
+    <bpmn:sequenceFlow id="Flow_04" sourceRef="Task_Registrar" targetRef="Task_Calendar" />
+    <bpmn:sequenceFlow id="Flow_05" sourceRef="Task_Calendar" targetRef="Task_Verificar" />
+    <bpmn:sequenceFlow id="Flow_06" sourceRef="Task_Verificar" targetRef="Gateway_Disponible" />
+    <bpmn:sequenceFlow id="Flow_07" sourceRef="Gateway_Disponible" targetRef="Gateway_Excepcional" name="Sí" />
+    <bpmn:sequenceFlow id="Flow_08" sourceRef="Gateway_Disponible" targetRef="Task_SinCupo" name="No" />
+    <bpmn:sequenceFlow id="Flow_09" sourceRef="Task_SinCupo" targetRef="Task_Acudir" name="Reinicia" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Gateway_Excepcional" targetRef="Task_RevisarExcepcion" name="Sí" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Gateway_Excepcional" targetRef="Task_Confirmar" name="No" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Task_RevisarExcepcion" targetRef="Gateway_Autoriza" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Gateway_Autoriza" targetRef="Task_Confirmar" name="Sí" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Gateway_Autoriza" targetRef="Task_SinCupo" name="No" />
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="Task_Confirmar" targetRef="Task_NotificarConf" />
+    <bpmn:sequenceFlow id="Flow_16" sourceRef="Task_NotificarConf" targetRef="Gateway_Cambio" />
+    <bpmn:sequenceFlow id="Flow_17" sourceRef="Gateway_Cambio" targetRef="Task_SolicitarCambio" name="Sí" />
+    <bpmn:sequenceFlow id="Flow_18" sourceRef="Gateway_Cambio" targetRef="EndEvent_Uso" name="No" />
+    <bpmn:sequenceFlow id="Flow_19" sourceRef="Task_SolicitarCambio" targetRef="Task_ProcesarCambio" />
+    <bpmn:sequenceFlow id="Flow_20" sourceRef="Task_ProcesarCambio" targetRef="Task_Registrar" name="Reevalúa" />
+
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="Pool_principal_di" bpmnElement="Pool_principal" isHorizontal="true">
+        <dc:Bounds x="0" y="0" width="1200" height="720" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Lane_Solicitante_di" bpmnElement="Lane_Solicitante" isHorizontal="true">
+        <dc:Bounds x="30" y="0" width="1170" height="180" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Lane_Encargada_di" bpmnElement="Lane_Encargada" isHorizontal="true">
+        <dc:Bounds x="30" y="180" width="1170" height="360" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Lane_Encargado_di" bpmnElement="Lane_Encargado" isHorizontal="true">
+        <dc:Bounds x="30" y="540" width="1170" height="180" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="70" y="72" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="55" y="110" width="70" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Task_Acudir_di" bpmnElement="Task_Acudir">
+        <dc:Bounds x="160" y="60" width="110" height="60" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Task_Solicitar_di" bpmnElement="Task_Solicitar">
+        <dc:Bounds x="320" y="60" width="110" height="60" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Gateway_Cambio_di" bpmnElement="Gateway_Cambio">
+        <dc:Bounds x="690" y="65" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="660" y="115" width="110" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Task_SolicitarCambio_di" bpmnElement="Task_SolicitarCambio">
+        <dc:Bounds x="800" y="55" width="110" height="65" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="EndEvent_Uso_di" bpmnElement="EndEvent_Uso">
+        <dc:Bounds x="960" y="72" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="948" y="110" width="70" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Task_Registrar_di" bpmnElement="Task_Registrar">
+        <dc:Bounds x="320" y="260" width="110" height="60" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Task_Calendar_di" bpmnElement="Task_Calendar">
+        <dc:Bounds x="480" y="260" width="110" height="60" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Task_Verificar_di" bpmnElement="Task_Verificar">
+        <dc:Bounds x="640" y="260" width="110" height="60" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Gateway_Disponible_di" bpmnElement="Gateway_Disponible">
+        <dc:Bounds x="820" y="265" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="805" y="315" width="80" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Gateway_Excepcional_di" bpmnElement="Gateway_Excepcional">
+        <dc:Bounds x="820" y="380" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="800" y="430" width="90" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Task_SinCupo_di" bpmnElement="Task_SinCupo">
+        <dc:Bounds x="920" y="380" width="110" height="60" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Task_Confirmar_di" bpmnElement="Task_Confirmar">
+        <dc:Bounds x="640" y="380" width="110" height="60" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Task_NotificarConf_di" bpmnElement="Task_NotificarConf">
+        <dc:Bounds x="640" y="480" width="110" height="60" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Task_ProcesarCambio_di" bpmnElement="Task_ProcesarCambio">
+        <dc:Bounds x="960" y="260" width="110" height="60" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Task_RevisarExcepcion_di" bpmnElement="Task_RevisarExcepcion">
+        <dc:Bounds x="640" y="600" width="110" height="60" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Gateway_Autoriza_di" bpmnElement="Gateway_Autoriza">
+        <dc:Bounds x="820" y="605" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="810" y="655" width="70" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge id="Flow_01_di" bpmnElement="Flow_01">
+        <di:waypoint x="106" y="90" />
+        <di:waypoint x="160" y="90" />
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_02_di" bpmnElement="Flow_02">
+        <di:waypoint x="270" y="90" />
+        <di:waypoint x="320" y="90" />
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_03_di" bpmnElement="Flow_03">
+        <di:waypoint x="375" y="120" />
+        <di:waypoint x="375" y="260" />
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_04_di" bpmnElement="Flow_04">
+        <di:waypoint x="430" y="290" />
+        <di:waypoint x="480" y="290" />
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_05_di" bpmnElement="Flow_05">
+        <di:waypoint x="590" y="290" />
+        <di:waypoint x="640" y="290" />
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_06_di" bpmnElement="Flow_06">
+        <di:waypoint x="750" y="290" />
+        <di:waypoint x="820" y="290" />
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_07_di" bpmnElement="Flow_07">
+        <di:waypoint x="845" y="315" />
+        <di:waypoint x="845" y="380" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="853" y="342" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_08_di" bpmnElement="Flow_08">
+        <di:waypoint x="870" y="290" />
+        <di:waypoint x="975" y="290" />
+        <di:waypoint x="975" y="380" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="990" y="328" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_09_di" bpmnElement="Flow_09">
+        <di:waypoint x="920" y="410" />
+        <di:waypoint x="40" y="410" />
+        <di:waypoint x="40" y="120" />
+        <di:waypoint x="160" y="120" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="430" y="398" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="845" y="430" />
+        <di:waypoint x="845" y="520" />
+        <di:waypoint x="695" y="520" />
+        <di:waypoint x="695" y="600" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="853" y="470" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11">
+        <di:waypoint x="820" y="405" />
+        <di:waypoint x="750" y="410" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="775" y="390" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12">
+        <di:waypoint x="750" y="630" />
+        <di:waypoint x="820" y="630" />
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13">
+        <di:waypoint x="845" y="605" />
+        <di:waypoint x="845" y="500" />
+        <di:waypoint x="750" y="440" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="853" y="542" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14">
+        <di:waypoint x="870" y="630" />
+        <di:waypoint x="1060" y="630" />
+        <di:waypoint x="1060" y="410" />
+        <di:waypoint x="1030" y="410" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1050" y="520" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_15_di" bpmnElement="Flow_15">
+        <di:waypoint x="695" y="440" />
+        <di:waypoint x="695" y="480" />
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_16_di" bpmnElement="Flow_16">
+        <di:waypoint x="695" y="540" />
+        <di:waypoint x="695" y="200" />
+        <di:waypoint x="715" y="115" />
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_17_di" bpmnElement="Flow_17">
+        <di:waypoint x="740" y="90" />
+        <di:waypoint x="800" y="90" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="760" y="72" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_18_di" bpmnElement="Flow_18">
+        <di:waypoint x="715" y="90" />
+        <di:waypoint x="960" y="90" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="830" y="72" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_19_di" bpmnElement="Flow_19">
+        <di:waypoint x="910" y="120" />
+        <di:waypoint x="1015" y="200" />
+        <di:waypoint x="1015" y="260" />
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_20_di" bpmnElement="Flow_20">
+        <di:waypoint x="960" y="290" />
+        <di:waypoint x="430" y="290" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="680" y="272" width="55" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+
+</bpmn:definitions>

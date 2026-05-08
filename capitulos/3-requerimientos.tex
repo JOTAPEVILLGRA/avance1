@@ -1,0 +1,212 @@
+En este capítulo se formalizan los requerimientos del software siguiendo las prácticas recomendadas por el estándar  \textbf{IEEE Std 830-1998} \emph{Recommended Practice for Software Requirements Specifications}, lo que establece el acuerdo técnico entre los desarrolladores y la institución. Las decisiones de implementación y puesta en marcha quedan a cargo del equipo de desarrollo.
+
+\section{Límites del proyecto}
+
+A continuación, se detallan los aspectos técnicos y funcionales que quedan fuera del alcance del software a desarrollar:
+ 
+\begin{itemize}
+    \item \textbf{Alcance administrativo y financiero:} El sistema se limita a las salas del Departamento de Artes, Cultura y Comunicación. No gestiona espacios de otras unidades, procesos de pago, ni el mantenimiento del equipamiento de las salas.
+ 
+    \item \textbf{Integración y autenticación:} La plataforma no se integra con sistemas académicos centrales, limitándose a la validación mediante correo institucional y una cuenta de administración propia. Además, no se incluirán sincronizaciones con calendarios fuera de Google Calendar.
+  
+    \item \textbf{Gestión de Usuarios:} El registro de usuarios no es autónomo ni abierto a externos; el sistema solo permite el ingreso de personas previamente acreditadas en el directorio institucional de la Universidad del Bío-Bío.
+     
+    \item \textbf{Plataforma de Despliegue:} El proyecto no incluye el desarrollo de aplicaciones nativas para dispositivos móviles (iOS o Android). El acceso está restringido exclusivamente a navegadores web mediante un diseño \textit{responsive}.
+\end{itemize}
+
+\newpage
+\section{Restricciones Técnicas}
+
+Las restricciones técnicas han sido establecidas para guiar el desarrollo del sistema y garantizar su correcta operatividad dentro de la infraestructura institucional. Estas definiciones se estructuran en los siguientes cuatro ejes:
+
+\vspace{0.1 cm}
+\begin{itemize}
+    \item \textbf{Infraestructura y Despliegue:} El sistema se alojará en el \textit{hosting} de la Dirección de Desarrollo Estudiantil (DDE) de la Universidad del Bío-Bío para garantizar la soberanía institucional sobre el entorno de ejecución. Las especificaciones definitivas de \textit{hardware} (CPU, RAM, almacenamiento y sistema operativo), así como las políticas de respaldo y mantenimiento, se formalizarán al momento del despliegue según la disponibilidad de recursos de la DDE. Se omiten parámetros específicos en esta etapa para asegurar que la implementación final sea estrictamente coherente con las normativas y estándares técnicos vigentes de la institución.
+\vspace{0.4 cm}
+     \item \textbf{Gestión de Identidad y Acceso:} El sistema opera de forma autónoma mediante un módulo de autenticación interno que valida credenciales (identificador y contraseña) directamente en el backend frente a la base de datos PostgreSQL del proyecto. La gestión integral de cuentas, incluyendo el perfil de administrador, reside exclusivamente en el software desarrollado, por lo que la DDE actúa únicamente como proveedor de \textit{hosting} y no interviene en la arquitectura de seguridad ni en la capa de autenticación.
+\vspace{0.4 cm}
+    \item \textbf{Stack Tecnológico e Integración:} El desarrollo emplea el \textit{stack} PERN (PostgreSQL, Express, React y Node.js) con TypeScript en ambas capas, centralizando la lógica en un ecosistema unificado que facilita la coherencia y el mantenimiento del código. Respecto a la compatibilidad, la sincronización de reservas aprobadas se ejecutará exclusivamente mediante la API oficial de \textit{Google Calendar} bajo el dominio corporativo de la Universidad, excluyendo la integración con plataformas de calendario externas como Outlook o Apple Calendar.
+\vspace{0.4 cm}
+    \item \textbf{Compatibilidad y Plataforma:} El software debe asegurar un funcionamiento correcto en \textbf{versiones recientes} de los navegadores Chrome, Firefox, Edge y Safari. Debe soportar configuraciones de \textbf{escritorio y de dispositivos móviles} mediante interfaz \emph{responsive}, sin depender de aplicaciones nativas instaladas; el acceso es siempre vía navegador web.
+\end{itemize}
+
+\vspace{0.3 cm}
+Estos límites aseguran que el sistema sea viable y fácil de mantener. Al utilizar el stack PERN y una base de datos PostgreSQL propia, la aplicación funciona de forma autónoma, evitando dependencias críticas con otros sistemas universitarios más allá del hosting de la DDE. Así, se equilibra la independencia técnica con una integración fluida al entorno institucional mediante las herramientas de Google.
+
+\newpage
+\section{Identificación de usuarios}
+\vspace{0.1 cm}
+Los actores identificados en el sistema corresponden a los roles existentes en el proceso de gestión de reservas del Departamento de Artes, Cultura y Comunicación. La Tabla~\ref{tab:usuarios} caracteriza a cada uno de ellos.
+
+\begin{table}[H]
+    \begin{center}
+    \footnotesize
+    \vspace{0.7 cm}
+\renewcommand{\arraystretch}{1.5}
+    
+        \begin{tabular}{ | m{3cm} | m{4cm} | m{7cm} | }
+            \hline
+            \textbf{Rol} & \textbf{Perfil} & \textbf{Características y funciones en el sistema} \\ \hline
+            Estudiante & Solicitante & Miembro de la comunidad universitaria que requiere reservar una sala. Accede mediante credenciales gestionadas en el sistema. Debe declarar la lista de integrantes de la actividad; su RUT y el de cada integrante cuentan para el límite semanal de reservas. Consulta disponibilidad; registra, modifica y cancela solicitudes propias según reglas de negocio. \\ \hline
+            Docente & Solicitante & Usuario encargado de reservar espacios para actividades formativas o artísticas. A diferencia de otros roles, este perfil no cuenta con restricciones de frecuencia semanal por talleres, permitiendo una gestión flexible según la necesidad académica. El control se centra en el registro de la cantidad de asistentes por actividad, dato que se utiliza exclusivamente para fines estadísticos y cómputo de aforo. \\ \hline
+            Encargada de salas & Administrativa & Funcionaria del Departamento responsable de la gestión operativa de las salas. Visualiza el estado global de las reservas, gestiona solicitudes en revisión y mantiene catálogos de salas y parámetros de validación. \\ \hline
+            Encargado del Departamento & Validador de excepciones & Autoridad que aprueba o rechaza solicitudes excepcionales (eventos masivos o fuera del horario habitual) derivadas a revisión administrativa, con registro de justificación. \\ \hline
+            Administrador del sistema & Técnico & Responsable de la configuración global, gestión de roles, auditoría y mantenimiento de la integración con Google Calendar. Este perfil gestiona el alta de usuarios y parámetros de despliegue de forma autónoma. En la fase operativa, el rol es asumido por el referente técnico del Departamento encargado del hosting, quien supervisa la continuidad del servicio y coordina con la DDE o TI solo en casos de infraestructura crítica.\\ \hline
+        \end{tabular}
+        \caption{Caracterización de los usuarios del sistema.}
+        \label{tab:usuarios}
+    \end{center}
+\end{table}
+
+\newpage
+
+\section{Requerimientos Funcionales}
+
+Los requerimientos funcionales, detallados secuencialmente en la Tabla~\ref{tab:ref}, definen las capacidades del sistema. Cada uno especifica el actor, la acción, sus restricciones y el resultado esperado tras la ejecución.
+
+\begin{table}[H]
+    \begin{center}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.7}
+        \begin{tabular}{ | m{1.5cm} | m{12.5cm} | }
+            \hline
+            \textbf{ID} & \textbf{Descripción del requerimiento} \\ \hline
+            RF\_01 & \textbf{Autenticación y Registro:} Al iniciar sesión, los usuarios registrados y el administrador deben autenticarse para acceder a la plataforma. Las credenciales se validan contra la base de datos propia; tras la verificación, el sistema genera un token de sesión con el rol correspondiente o rechaza el acceso en caso de datos inválidos. \\ \hline
+            RF\_02 & \textbf{Cierre de sesión:} Un usuario previamente autenticado puede cerrar su sesión de forma segura en cualquier momento, lo que provocará que el sistema invalide inmediatamente el token de sesión activo para proteger la cuenta. \\ \hline
+            RF\_03 & \textbf{Visualización de disponibilidad:} En cualquier momento del día, un usuario autenticado puede consultar la disponibilidad de las salas del Departamento mediante una interfaz tipo calendario, la cual reflejará en tiempo real el estado actualizado de los espacios según las reservas aprobadas y las reglas vigentes. \\ \hline
+            RF\_04 & \textbf{Solicitud de reserva:} Cualquier estudiante o docente puede registrar en todo momento una solicitud indicando la sala, fecha, rango horario y motivo de uso. Si el solicitante es estudiante, debe ingresar obligatoriamente la lista de RUTs de todos los participantes para el cómputo de cupos; en el caso de los docentes, los RUTs ingresados tienen fines únicamente informativos, ya que no presenta restricciones semanales. Una vez registrada, y sujeta a las validaciones de disponibilidad, la solicitud será creada y enviada a revisión automática o excepcional. \\ \hline
+            RF\_05 & \textbf{Validación de colisiones:} El sistema verificará de manera automatizada que la nueva solicitud no presente colisiones horarias ni solapamiento temporal con otra reserva ya aprobada en la misma sala, impidiendo continuar el flujo y notificando el conflicto, o permitiendo avanzar si el bloque está disponible. \\ \hline
+            RF\_06 &\textbf{Control de cuotas de reserva:} El sistema limita a los estudiantes a un máximo de 2 reservas semanales como solicitante principal, mientras que los docentes cuentan con gestión flexible sin restricciones de frecuencia. Bajo esta lógica, figurar como integrante en una lista del docente no consume la cuota del usuario, permitiendo participar en diversas actividades sin afectar el límite de reservas propias; el sistema bloqueará la confirmación solo si un estudiante intenta exceder su tope personal. \\ \hline
+            RF\_07 & \textbf{Control de cupos para integrantes:} Con el objetivo de asegurar un acceso equitativo, el sistema validará que los estudiantes incluidos en la lista de asistentes no excedan su límite semanal de participación. Si el sistema detecta que algún integrante ya alcanzó su cuota máxima, la solicitud será rechazada automáticamente. Esta validación impide que se utilicen registros de terceros para sobrepasar los topes establecidos, operando bajo los parámetros de detección definidos por la administración. \\ \hline
+        \end{tabular}
+        \caption{Requerimientos funcionales del sistema (Parte I).}
+        \label{tab:ref}
+    \end{center}
+\end{table}
+
+\begin{table}[H]
+    \begin{center}
+    \vspace{0.6 cm}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.7}
+        \begin{tabular}{ | m{1.5cm} | m{12.5cm} | }
+            \hline
+            \textbf{ID} & \textbf{Descripción del requerimiento} \\ \hline
+ RF\_08 & \textbf{Aprobación automática:} Las solicitudes de reserva que cumplan estrictamente con la disponibilidad de sala, los topes de usuario y se enmarquen dentro del horario habitual permitido, serán aprobadas de forma inmediata por el sistema. Al procesarse, la plataforma generará un código único de reserva, actualizará su estado en la base de datos y disparará la sincronización con el calendario oficial para reflejar el evento en tiempo real. \\ \hline
+     
+RF\_09 & \textbf{Gestión de casos especiales:} Aquellas solicitudes para actividades de alta concurrencia o que requieran bloques horarios excepcionales serán derivadas a revisión pendiente. Aunque el sistema permite el envío de peticiones en cualquier momento, su validación queda sujeta a la decisión del encargado del Departamento durante el horario hábil administrativo (08:00 a 18:00 hrs). \\ \hline
+            RF\_10 & \textbf{Validación administrativa:} El encargado podrá visualizar el listado de solicitudes pendientes para emitir un fallo de aprobación o rechazo. En caso de denegar la reserva, el sistema exigirá una justificación obligatoria que será notificada al usuario; esta acción actualizará el estado en tiempo real y quedará registrada en el historial de trazabilidad. \\ \hline
+            RF\_11 & \textbf{Modificación y cancelación}: Un usuario puede cambiar o anular su reserva solo si lo hace con al menos 24 horas de anticipación. Esto asegura que, si alguien ya no usará una sala, el espacio quede libre con tiempo suficiente para que otro estudiante pueda aprovecharlo. \\ \hline
+            RF\_12 & \textbf{Sincronización de calendario:} La plataforma se integrará con la API oficial de Google Calendar corporativo para sincronizar las reservas aprobadas. El sistema creará, actualizará o eliminará eventos de forma automática según los cambios de estado de cada solicitud. \\ \hline
+            RF\_13 & \textbf{Gestión de catálogo:} Los administradores podrán administrar el listado de salas, permitiendo crear nuevos registros, actualizar la información existente o marcar como no operativas aquellas salas que no estén disponibles para su uso. Cada registro incluirá detalles sobre nombre, capacidad, equipamiento y estado de disponibilidad. \\ \hline
+            RF\_14 & \textbf{Configuración de normas de reserva:} El administrador podrá ajustar los límites del sistema según las necesidades del Departamento. Esto incluye cambiar el máximo de reservas permitidas por semana, modificar los horarios en los que se pueden pedir las salas y actualizar los criterios automáticos que utiliza el software para detectar si un usuario está intentando saltarse las normas de uso de cupos. \\ \hline
+            RF\_15 & \textbf{Registro de trazabilidad:} El sistema mantendrá un historial permanente de todos los cambios de estado de una reserva (creación, aprobación, rechazo, cancelación o modificación). Cada registro incluirá la fecha, la hora exacta y la identidad del usuario responsable de la acción. \\ \hline
+            RF\_16 & \textbf{Generación de reportes:} La plataforma permitirá generar informes estadísticos de uso filtrados por sala, usuario o período de tiempo. Estos reportes de gestión podrán ser exportados a formatos XLS y PDF para su análisis externo o impresión. \\ \hline
+            RF\_17 & \textbf{Notificaciones automáticas:} El sistema enviará alertas directamente al correo institucional del usuario cada vez que ocurra un cambio relevante en su reserva. Esto incluye avisos inmediatos por aprobación, rechazo o cualquier modificación realizada por la administración, asegurando que el solicitante esté siempre informado sin necesidad de entrar a la plataforma. \\ \hline
+\end{tabular}
+        \caption{Requerimientos funcionales del sistema (Parte II).}
+        \label{tab:rf}
+    \end{center}
+\end{table}
+
+\section{Requerimientos No Funcionales}
+
+Los requerimientos no funcionales describen cualidades de operación del sistema. Se aplican criterios cualitativos de prueba y rendimiento, acordes a la baja concurrencia esperada. La Tabla~\ref{tab:rnfu} los presenta
+
+\begin{table}[H]
+    \begin{center}
+    \renewcommand{\arraystretch}{1.4}
+        \begin{tabular}{ | m{1.5cm} | m{2.5cm} | m{10cm} | }
+            \hline
+            \textbf{ID} & \textbf{Categoría} & \textbf{Descripción del requerimiento} \\ \hline
+            RNF\_01 & Usabilidad & \textbf{Diseño multiplataforma:} La aplicación debe implementar un diseño responsive para garantizar su correcto funcionamiento en navegadores de escritorio y dispositivos móviles. La interfaz se enfocará en la experiencia de usuario (UX) para asegurar que la navegación sea intuitiva para la comunidad universitaria.
+            \\ \hline
+            RNF\_02 & Usabilidad & \textbf{Feedback del sistema:} El software debe entregar mensajes de retroalimentación claros ante cada acción, como validaciones de formularios o confirmaciones de transacciones. Toda la capa de presentación debe estar configurada en español.
+            \\ \hline
+             RNF\_03 & Usabilidad & \textbf{Estandarización de idioma:} La plataforma, incluyendo sus interfaces, alertas y mensajes de error, operará exclusivamente en idioma Español. Esto garantiza una comunicación clara y uniforme para todos los usuarios del sistema web. \\ \hline
+            
+            RNF\_04 & Rendimiento & \textbf{Optimización de Consultas:} El sistema debe asegurar tiempos de respuesta ágiles en las peticiones al backend. Dado que el volumen de datos inicial es moderado, se priorizará la eficiencia en la comunicación entre la API (Node.js) y la base de datos (PostgreSQL). \\ \hline
+            RNF\_05 & Rendimiento & \textbf{Disponibilidad y  concurrencia:} El sistema debe ser capaz de gestionar de forma estable la demanda de solicitudes simultáneas esperada para el Departamento, evitando latencias excesivas o caídas del servicio durante los procesos de reserva que se realicen al mismo tiempo. \\ \hline
+
+             RNF\_06 & Compatibilidad & \textbf{Soporte de Navegadores:} La aplicación debe garantizar un funcionamiento correcto y estable en las versiones actuales de los principales navegadores del mercado, como Google Chrome, Mozilla Firefox, Brave, Microsoft Edge y Safari. \\ \hline
+        \end{tabular}
+        \caption{Requerimientos no funcionales del sistema.}
+        \label{tab:rnfu}
+    \end{center}
+\end{table}
+
+\begin{table}[H]
+    \begin{center}
+    \renewcommand{\arraystretch}{1.5}
+    \vspace{0.8 cm}
+        \begin{tabular}{ | m{1.5cm} | m{2.5cm} | m{10cm} | }
+            \hline
+            \textbf{ID} & \textbf{Categoría} & \textbf{Descripción del requerimiento} \\ \hline
+ RNF\_07 & Seguridad & \textbf{Protección de credenciales de usuario:} Todas las contraseñas del sistema se almacenarán exclusivamente mediante técnicas de hashing utilizando el algoritmo Bcrypt. Bajo ninguna circunstancia se guardarán claves en texto plano, aplicando un factor de costo que equilibre la seguridad contra intentos de acceso no autorizados y el rendimiento del servidor. \\ \hline
+            RNF\_08 & Seguridad & \textbf{Gestión de sesiones:} La autorización de los usuarios se manejará mediante JSON Web Tokens (JWT) firmados. Estos tokens tendrán un tiempo de expiración definido y mecanismos de renovación segura para proteger el acceso a la API. \\ \hline
+            RNF\_09 & Seguridad & \textbf{Trazabilidad de acciones administrativas:} El sistema mantendrá un registro histórico de las operaciones críticas realizadas por los administradores, como la validación de solicitudes, cambios en los parámetros del sistema o la gestión del inventario de salas. Esto permitirá identificar qué usuario realizó cada modificación y en qué momento exacto ocurrió. \\ \hline
+           RNF\_10 & Mantenibilidad &\textbf{Control de versiones de la base de datos:} El sistema utilizará migraciones para gestionar cualquier cambio en la estructura de las tablas. Esto asegura que la base de datos se pueda replicar de manera exacta y automática en distintos entornos (desarrollo, pruebas o producción), manteniendo siempre la integridad de los datos. \\ \hline
+            
+            
+            
+            RNF\_11 & Mantenibilidad & \textbf{Arquitectura y calidad de código:} El desarrollo empleará una arquitectura organizada en capas y hará uso de TypeScript para asegurar el tipado estático. Se incluirán pruebas automatizadas sobre la lógica de negocio principal para facilitar el mantenimiento a futuro. \\ \hline
+            RNF\_12 & Disponibilidad & \textbf{Continuidad del servicio:} La plataforma estará operativa para el ingreso de solicitudes de reserva de forma permanente. No obstante, la resolución de casos que requieran revisión manual quedará sujeta al horario administrativo del Departamento. \\ \hline
+        \end{tabular}
+        \caption{Requerimientos no funcionales del sistema.}
+        \label{tab:rnf}
+    \end{center}
+\end{table}
+
+
+
+
+
+
+
+\section{Interfaces externas de Entrada}
+
+Las interfaces externas de entrada representan los flujos de datos que ingresan al sistema desde entidades externas o servicios de terceros. Siguiendo el estándar IEEE 830-1998, estos datos son los elementos esenciales para que el software procese la información y funcione correctamente.
+
+\begin{table}[H]
+    \begin{center}
+    \renewcommand{\arraystretch}{1.2}
+        \begin{tabular}{ | m{1.5cm} | m{3.5cm} | m{9cm} | }
+            \hline
+            \textbf{ID} & \textbf{Nombre del ítem} & \textbf{Detalle de datos contenidos} \\ \hline
+            IE\_01 & Credenciales de autenticación & Correo electrónico institucional y contraseña del usuario. Incluye los tokens de sesión generados por la API tras la validación exitosa respecto a la base de datos del sistema. \\ \hline
+            IE\_02 & Datos del usuario & RUT, nombre completo, correo institucional, rol (estudiante, docente, encargada de salas, encargado de departamento, administrador) y la carrera o departamento al que pertenece el usuario. \\ \hline
+            IE\_03 & Datos de la sala & Identificador, nombre, descripción, capacidad, tipo de sala (ensayo, grabación, expresión corporal, multitarea), equipamiento, estado (activa o inactiva). \\ \hline
+            IE\_04 & Solicitud de reserva & RUT del solicitante, ID de la sala, fecha, horario de inicio y término, motivo de la actividad, número estimado de asistentes y lista de RUT de los integrantes (obligatoria para alumnos). \\ \hline
+            IE\_05 & Decisión administrativa casos excepcionales & Identificador de la solicitud en revisión manual, estado de la resolución (aprobado o rechazado por el encargado), justificación técnica de la decisión e ID del administrador responsable. \\ \hline
+            IE\_06 & Reglas de validación y límites & Cantidad máxima de reservas semanales permitidas, bloque horario de apertura y cierre de salas, margen de antelación mínima para crear una solicitud y duración máxima permitida por bloque de reserva. \\ \hline
+            IE\_07 & Configuración de integración & Credenciales de autorización para la API de Google Calendar (Client ID y Client Secret) e identificadores técnicos de los calendarios institucionales asociados a cada sala. \\ \hline
+            IE\_08 & Modificación o cancelación & Identificador de la reserva a intervenir, nuevos valores de fecha u horario, motivo de la cancelación y registro de la antelación del cambio. \\ \hline
+        \end{tabular}
+        \caption{Interfaces externas de entrada del sistema.}
+        \label{tab:de}
+    \end{center}
+\end{table}
+
+\section{Interfaces externas de Salida}
+
+Las interfaces externas de salida son los datos que el sistema entrega a usuarios o servicios tras procesar la información. Basadas en el estándar IEEE 830-1998, estas salidas garantizan la retroalimentación necesaria y la actualización de los estados del sistema después de cada operación.
+
+\begin{table}[H]
+    \begin{center}
+    \renewcommand{\arraystretch}{1}
+        \begin{tabular}{ | m{1.5cm} | m{3.5cm} | m{6.5cm} | m{2.5cm} | }
+            \hline
+            \textbf{ID} & \textbf{Nombre del ítem} & \textbf{Detalle de datos contenidos} & \textbf{Medio de salida} \\ \hline
+            IS\_01 & Vista de disponibilidad de salas & Identificador y nombre de la sala, fecha, rango horario, estado (libre, reservada, en revisión). & Pantalla web \\ \hline
+            IS\_02 & Comprobante de reserva & Código único de reserva, datos del solicitante, sala, fecha, bloque horario, estado e integrantes del grupo. & Pantalla web, correo electrónico \\ \hline
+            IS\_03 & Notificación de cambio de estado & Código de reserva, nuevo estado (aprobada o rechazada) y justificación administrativa. Se envía inmediatamente tras la decisión. & Correo institucional UBB \\ \hline
+            IS\_04 & Evento sincronizado en Google Calendar & Código de reserva, sala, fecha, horario y lista de correos de los asistentes para la invitación automática. & Google Calendar (API) \\ \hline
+            IS\_05 & Bandeja de solicitudes pendientes & Lista de solicitudes en revisión, incluyendo datos del solicitante, sala seleccionada, fecha, horario y motivos. & Pantalla web \\ \hline
+            IS\_06 & Reporte de uso de salas & Datos agregados sobre cantidad de reservas por sala, tasa de ocupación por período y cumplimiento de normativas. & Archivo XLS, archivo PDF, pantalla web \\ \hline
+            IS\_07 & Bitácora de auditoría & Registro cronológico de acciones administrativas, con fecha, hora, usuario y descripción. & Pantalla web, archivo PDF \\ \hline
+            IS\_08 & Notificaciones de respuesta del sistema & Avisos informativos sobre el éxito de las transacciones, alertas de errores técnicos o mensajes de rechazo automático por incumplimiento de reglas. & Pantalla web \\ \hline
+        \end{tabular}
+        \caption{Interfaces externas de salida del sistema.}
+        \label{tab:is}
+    \end{center}
+\end{table}
